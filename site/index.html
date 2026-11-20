@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GreenFork · Dine with your values</title>
+<meta name="description" content="GreenFork scores restaurants, cafés and bakeries on sustainability, sourcing, community impact and fair work, so you can dine with your values.">
+<meta name="theme-color" content="#0a6b38">
+<link rel="icon" href="img/mark.png">
+<meta property="og:title" content="GreenFork">
+<meta property="og:description" content="Find restaurants that share your values.">
+<meta property="og:image" content="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: desktop = phone frame beside a short brand panel; phone = the app full-screen. Brand colors from the GreenFork logo. */
+:root{
+  --page:#eef2e6; --surface:#ffffff; --card:#f3f6ee; --line:#e1e7d8;
+  --ink:#1d2a1b; --muted:#667061;
+  --forest:#0a6b38; --leaf:#5a9e32; --lime:#c8d916; --sun:#ecef24; --on-lime:#26331c;
+  --forest-text:#0a6b38; --chip:#e8efdc; --grey-badge:#9aa096;
+  --shadow:0 18px 50px rgba(30,50,20,.18);
+  --font:"Lexend",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --danger:#b4412f; --star:#d3a10a;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#0c120d; --surface:#131b14; --card:#1b261c; --line:#2a382b;
+  --ink:#e8f0e2; --muted:#9ba897; --forest-text:#8fd27a; --chip:#223024;
+  --on-lime:#1c2614; --grey-badge:#5f6a5c; --shadow:0 18px 50px rgba(0,0,0,.5); --danger:#f08a76; --star:#f0c43a;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --page:#0c120d; --surface:#131b14; --card:#1b261c; --line:#2a382b;
+  --ink:#e8f0e2; --muted:#9ba897; --forest-text:#8fd27a; --chip:#223024;
+  --on-lime:#1c2614; --grey-badge:#5f6a5c; --shadow:0 18px 50px rgba(0,0,0,.5); --danger:#f08a76; --star:#f0c43a;
+  color-scheme:dark }
+html,body{height:100%}
+body{background:var(--page);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+
+/* ---------- stage ---------- */
+.stage{min-height:100%;display:flex;gap:48px;align-items:center;justify-content:center;padding-block:28px}
+.phone{width:390px;height:min(844px,calc(100vh - 56px));min-height:640px;border-radius:52px;background:var(--surface);
+  border:12px solid #1b1f1a;box-shadow:var(--shadow);position:relative;overflow:hidden;flex:none}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1b1f1a;border-radius:0 0 18px 18px;z-index:30}
+.guide{max-width:340px;min-width:0}
+.guide h1{font-size:28px;font-weight:600;color:var(--forest-text);letter-spacing:-.01em}
+.guide p{color:var(--muted);margin:.6em 0 1.2em}
+.guide h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px}
+.jump button:hover{border-color:var(--leaf)}
+.guide .note{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+@media (max-width:760px){
+  body{padding:0}
+  .stage{padding:0;display:block;height:100%}
+  .guide{display:none}
+  .phone{width:100%;height:100%;min-height:0;border:0;border-radius:0;box-shadow:none}
+  .notch{display:none}
+}
+
+/* ---------- app shell ---------- */
+#app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface)}
+.screen>*{flex-shrink:0}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:44px 22px 24px;display:flex;flex-direction:column;animation:in .28s ease}
+@media (max-width:760px){.screen{padding-top:20px}}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+.topbar{display:flex;justify-content:space-between;align-items:center;min-height:40px;margin-bottom:8px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--chip);display:grid;place-items:center;color:var(--forest-text)}
+.iconbtn svg{width:20px;height:20px}
+.homebtn{background:var(--forest);color:#fff}
+.title{font-size:26px;font-weight:600;color:var(--forest-text);text-align:center;line-height:1.15;letter-spacing:-.01em}
+.sub{color:var(--muted);text-align:center;font-size:14px;margin-top:8px}
+.grow{flex:1}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:600;background:var(--lime);color:var(--on-lime);text-align:center}
+.btn:hover{filter:brightness(1.04)}
+.btn.ghost{background:var(--chip);color:var(--ink);font-weight:400;font-size:15px;padding:12px}
+.btn.dark{background:var(--forest);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stack{display:flex;flex-direction:column;gap:12px}
+.plate{background:#fff;border-radius:50%;display:grid;place-items:center}
+.plate img{display:block}
+.wordmark{font-weight:500;color:var(--forest-text);font-size:30px;letter-spacing:-.01em;line-height:1}
+.tagline{font-size:9.5px;letter-spacing:.06em;color:var(--leaf);font-weight:500}
+.steps{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.steps i{width:8px;height:8px;border-radius:99px;background:var(--line)}
+.steps i.on{width:22px;background:var(--leaf)}
+
+/* splash */
+.splash{padding:0;position:relative;justify-content:center;align-items:center;background:#f4f1e8 center/cover}
+.splash::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
+.splash .inner{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.splash .wordmark{color:#0a6b38;font-size:46px}
+.splash .tagline{color:#3f8a1f;font-size:12px}
+.splash .tap{position:absolute;bottom:40px;z-index:1;color:#3d4a38;font-size:13px;width:100%;text-align:center}
+
+/* pillar lists */
+.plist{display:flex;flex-direction:column;gap:14px;margin:24px 0}
+.prow{display:flex;gap:12px;align-items:center}
+.badge{width:36px;height:36px;flex:none;border-radius:50%}
+.badge.off{filter:grayscale(1);opacity:.45}
+.prow b{font-weight:500;color:var(--forest-text);font-size:16.5px}
+.toggle-row{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border-bottom:0}
+.toggle-row p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.tg{position:relative;width:44px;height:26px;margin-top:6px}
+.tg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.tg span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}
+.tg span::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg input:checked+span{background:var(--leaf)}
+.tg input:checked+span::after{left:21px}
+.tg input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:2px}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;font-size:15px}
+.input:focus{border-color:var(--leaf);outline:none}
+.err{color:var(--danger);font-size:13px;text-align:center;min-height:1em}
+.social{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;font-weight:500;font-size:14px;width:100%}
+.social svg{width:18px;height:18px;flex:none}
+.link{background:none;border:0;color:var(--forest-text);text-decoration:underline;text-underline-offset:3px;padding:4px;font-size:14px}
+.fine{font-size:11.5px;color:var(--muted);text-align:center}
+.checks{list-style:none;padding:0;margin:18px auto;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.checks li{display:flex;gap:10px;align-items:center}
+.checks li::before{content:"";width:20px;height:20px;border-radius:50%;flex:none;
+  background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat}
+.pin{width:72px;height:72px;margin:18px auto 8px;color:var(--forest-text)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+
+/* home & lists */
+.with-nav{padding-bottom:12px}
+.hello{font-size:28px;font-weight:700;line-height:1.1;letter-spacing:-.015em}
+.brandrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brandrow .wordmark{font-size:22px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{border:0;background:none;padding:12px 0;flex:1;min-width:0;outline:none}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sect h3{font-size:18px;font-weight:600}
+.sect button{background:none;border:0;color:var(--forest-text);font-size:13px;font-weight:500}
+.spot{display:flex;gap:12px;align-items:center;background:#d9ebc8;color:#183013;border-radius:16px;padding:14px;border:0;text-align:left;width:100%}
+.spot .k{color:#2f7a14;font-weight:600;font-size:13px}
+.spot strong{display:block;font-size:15px;line-height:1.25}
+.spot small{color:#3e5236}
+.spot .plate{width:52px;height:52px;flex:none}
+.card{display:grid;grid-template-columns:92px 1fr;gap:12px;background:var(--card);border-radius:14px;padding:10px;border:0;text-align:left;width:100%;position:relative}
+.card img.ph{width:92px;height:92px;border-radius:10px;object-fit:cover}
+.card h4{margin:0;font-size:15.5px;font-weight:600;line-height:1.2;padding-right:28px}
+.meta{font-size:12.5px;color:var(--muted)}
+.icons{display:flex;gap:3px;margin-top:6px}
+.icons img{width:22px;height:22px;border-radius:50%}
+.icons img.off{filter:grayscale(1);opacity:.4}
+.scorepill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;background:var(--forest);color:#fff;border-radius:99px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.stars{color:var(--star);font-size:12.5px;letter-spacing:1px}
+.stars em{font-style:normal;color:var(--muted);letter-spacing:0;margin-left:4px}
+.list{display:flex;flex-direction:column;gap:10px}
+.premium{grid-template-columns:1fr;padding:0;overflow:hidden;background:var(--card);outline:2px solid var(--lime)}
+.premium img.hero{width:100%;height:150px;object-fit:cover;display:block}
+.premium .body{padding:12px 14px 14px}
+.tag{position:absolute;top:10px;left:10px;background:var(--lime);color:#26331c;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.save-mini{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--forest-text);display:grid;place-items:center}
+.save-mini svg{width:20px;height:20px}
+.premium .save-mini{background:rgba(255,255,255,.9);color:#0a6b38}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;margin:0 -22px;padding-left:22px;padding-right:22px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667061' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:13px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.count{font-size:12.5px;color:var(--muted);margin:6px 0 10px}
+.articles{display:flex;gap:10px;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}
+.articles::-webkit-scrollbar{display:none}
+.acard{flex:0 0 190px;border:0;background:var(--card);border-radius:14px;padding:0;overflow:hidden;text-align:left}
+.acard img{width:100%;height:96px;object-fit:cover;display:block}
+.acard div{padding:9px 11px 11px;font-weight:500;font-size:14px;line-height:1.25}
+.acard small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;margin-top:4px}
+
+/* bottom nav */
+.nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--leaf);background:var(--surface);padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px))}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);padding:4px}
+.nav button svg{width:23px;height:23px}
+.nav button.on{color:var(--forest-text);font-weight:600}
+
+/* detail */
+.detail{padding:0}
+.dhero{position:relative;height:230px;flex:none}
+.dhero img{width:100%;height:100%;object-fit:cover;display:block}
+.dhero .topbar{position:absolute;top:44px;left:16px;right:16px}
+@media (max-width:760px){.dhero .topbar{top:14px}}
+.dhero .iconbtn{background:rgba(255,255,255,.92);color:#0a6b38}
+.dbody{padding:0 22px 24px;margin-top:-38px;position:relative}
+.dhead{display:flex;flex-direction:column;gap:8px}
+.dhead .plate{width:76px;height:76px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.15);border:3px solid var(--surface)}
+.dhead h2{font-size:24px;font-weight:600;line-height:1.15}
+.scorebox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:14px;margin:16px 0}
+.ring{width:84px;height:84px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.ring b small{display:block;font-size:11px;color:var(--muted);font-weight:400;text-align:center}
+.tier{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--forest);color:#fff}
+.tier.mid{background:var(--chip);color:var(--forest-text)}
+.pbar{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pbar:last-child{border-bottom:0}
+.pbar img{width:30px;height:30px;border-radius:50%}
+.pbar .nm{font-weight:500;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.pbar .ev{font-size:12px;color:var(--muted);margin-top:2px}
+.dots{display:flex;gap:3px;margin-top:5px}
+.dots i{height:5px;flex:1;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--leaf)}
+.pts{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);white-space:nowrap}
+.ribbon{display:flex;gap:10px;align-items:center;background:#f6f7c8;color:#3b4210;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px}
+.ribbon img{width:34px;height:34px;border-radius:50%}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.facts div{background:var(--card);border-radius:10px;padding:9px 11px;font-size:13px;min-width:0}
+.facts small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sticky-cta{position:sticky;bottom:0;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--surface) 70%,transparent);display:flex;gap:10px}
+.sticky-cta .save{flex:none;width:58px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--forest-text)}
+.sticky-cta .save svg{width:24px;height:24px}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(10,20,8,.45);z-index:40;display:flex;align-items:flex-end;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--surface);width:100%;border-radius:22px 22px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom,0px));max-height:88%;overflow:auto}
+.sheet h3{font-size:20px;font-weight:600;margin-bottom:4px}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slots .chip{text-align:center;padding:9px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.okmark{width:64px;height:64px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;margin:6px auto 12px;color:#fff}
+.okmark svg{width:34px;height:34px}
+
+/* profile */
+.avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 6px;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:36px;font-weight:600;border:4px solid var(--lime)}
+.row-del{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--surface);color:var(--danger);display:grid;place-items:center}
+.row-del svg{width:16px;height:16px}
+.toast{position:absolute;left:16px;right:16px;bottom:86px;background:#1d2a1b;color:#fff;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:50;font-size:14px;animation:fade .2s}
+.toast button{background:none;border:0;color:var(--lime);font-weight:600}
+.refer-box{background:var(--card);border-radius:16px;padding:18px;text-align:center}
+.code{font-size:22px;font-weight:600;letter-spacing:.12em;color:var(--forest-text);margin:8px 0;user-select:all}
+.linkline{display:flex;gap:8px;margin-top:10px}
+.linkline input{flex:1;min-width:0}
+.article h1{font-size:28px;color:var(--forest-text);font-weight:600;line-height:1.15;margin:8px 0}
+.article p{color:var(--ink);opacity:.88;font-size:15px;line-height:1.6}
+.article img{width:100%;border-radius:12px;margin:10px 0;display:block}
+.byline{font-size:12px;color:var(--muted)}
+.demo-banner{font-size:11px;color:var(--muted);text-align:center;margin-top:16px}
+/* database-backed screens */
+textarea.input{resize:vertical;min-height:44px;line-height:1.4}
+select.input{appearance:auto}
+.notice{background:var(--chip);border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--ink);margin:12px 0}
+.newtag{font-size:11.5px;font-weight:600;color:var(--forest-text);background:var(--chip);border-radius:6px;padding:2px 7px}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.choice{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.choice:hover:not(:disabled){border-color:var(--leaf)}
+.choice:disabled{opacity:.5;cursor:not-allowed}
+.choice b{font-size:15px;line-height:1.2;color:var(--forest-text)}
+.choice span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.mini{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mini-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini-h b{font-weight:600;min-width:0}
+.mini-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.why{margin:4px 0 0;font-size:13.5px;color:var(--ink);opacity:.85}
+.note-from{font-size:13px;background:var(--surface);border-radius:8px;padding:7px 9px;margin-top:4px}
+.mini .link{align-self:flex-start;padding:4px 0}
+.plus{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--forest-text);flex:none}
+.plus.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.plus:disabled{opacity:.5;cursor:not-allowed}
+.stpill{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 7px;background:var(--forest);color:#fff;white-space:nowrap;flex:none}
+.stpill.mid{background:var(--chip);color:var(--forest-text)}
+.stpill.warn{background:#f6f1c4;color:#5b5208}
+.stpill.off{background:var(--line);color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pickchip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px;cursor:pointer}
+.pickchip input{position:absolute;opacity:0;pointer-events:none}
+.pickchip .badge{width:24px;height:24px}
+.pickchip:has(input:checked){background:var(--forest);border-color:var(--forest);color:#fff}
+.pickchip:has(input:focus-visible){outline:3px solid var(--leaf)}
+.formh{font-size:15px;font-weight:600;margin-top:10px;color:var(--forest-text)}
+.pcard{background:var(--card);border-radius:14px;padding:4px 14px 12px;margin-top:10px}
+.pcard summary{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none}
+.pcard summary::-webkit-details-marker{display:none}
+.pcard summary span{display:flex;flex-direction:column;flex:1}
+.pcard summary b{font-weight:600;color:var(--forest-text)}
+.pcard summary small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.pcard > .meta{margin:0 0 8px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;cursor:pointer}
+.ck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--leaf);flex:none}
+.ck.strong span{font-weight:500}
+.ck em{font-style:normal;font-size:11px;font-weight:700;background:var(--lime);color:#26331c;border-radius:5px;padding:1px 5px;margin-left:4px}
+.pcard textarea{margin-top:6px}
+.attest{margin:16px 0 4px;background:var(--chip);border-radius:12px;padding:12px}
+.scorebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--card);border-radius:14px;padding:12px 14px;margin-top:14px;position:sticky;top:-44px;z-index:2;border:1px solid var(--line)}
+@media (max-width:760px){.scorebar{top:-20px}}
+.scorebar small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.scorebar b{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.scorebar b span{font-size:13px;color:var(--muted);font-weight:400}
+.scorebar.small{position:static;margin:10px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:12px;padding:4px;margin:14px 0}
+.seg button{border:0;background:none;border-radius:9px;padding:9px 4px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--forest-text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.review-card{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.rv-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rv-row b{font-size:13.5px;font-weight:600}
+.rv-row .badge{width:30px;height:30px}
+.ev{font-size:12px;color:var(--muted);margin-top:2px}
+.step{display:flex;align-items:center;gap:2px;flex:none}
+.step button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:1;color:var(--forest-text)}
+.step span{width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.rowbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rowbtns .btn{font-size:16px;padding:13px}
+.certcta{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px dashed var(--leaf);background:transparent;border-radius:14px;padding:12px 14px;margin-top:14px}
+.certcta span{display:flex;flex-direction:column}
+.certcta b{font-weight:600;color:var(--forest-text)}
+.certcta small{color:var(--muted);font-size:12.5px}
+.nav button span{white-space:nowrap}
+.unv{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:#f6f1c4;color:#5b5208;white-space:nowrap}
+.srcs{margin:6px 0 0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.srcs a{color:var(--forest-text);word-break:break-word}
+.chip small{opacity:.7;font-size:11px;margin-left:2px}
+.notice .link{display:block}
+a.btn{display:block}
+.seg3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--chip);border-radius:12px;padding:4px;gap:2px;margin-bottom:12px}
+.seg3 button{border:0;background:none;border-radius:9px;padding:8px 2px;font-size:12px;font-weight:500;color:var(--muted);line-height:1.2}
+.seg3 button.on{background:var(--surface);color:var(--forest-text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.hrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.hchip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#f1e3cc;color:#5c3b0c}
+.hchip.sm{font-size:10.5px;padding:2px 8px}
+.pbar img.off{filter:grayscale(1);opacity:.45}
+.certs .chip{white-space:normal;text-align:left;line-height:1.3}
+</style>
+
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="notch"></div>
+    <div id="app"></div>
+  </div>
+  <aside class="guide">
+    <h1>GreenFork</h1>
+    <p>Find restaurants, cafés and bakeries that share your values. Every listing is scored on five pillars: Green Footprint, Responsible Sourcing, Neighborhood Impact, Fair Workplace, and Certified &amp; Verified.</p>
+    <h4>For restaurants</h4>
+    <p>Own or manage a restaurant? Open <b>Add</b> and choose <b>Certify my restaurant</b>. It takes about 10 minutes, and our team reviews every application.</p>
+    <p class="note">Listings marked Unverified were scored from public information and link to their sources. Scoring: five pillars worth 0–3 points each (15 max). 5+ points to be listed; 10+ earns High Sustainability Performer.</p>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+const IMG = Object.fromEntries(['mark.png','footprint.png','sourcing.png','neighborhood.png','workplace.png','certified.png','feeds.png','map.svg',
+  'dining.jpg','interior.jpg','patio.jpg','spread.jpg','phone.jpg','bean.jpg','hotdog.jpg'].map(f=>[f.split('.')[0],'img/'+f]));
+
+/* ---------- pillars (public-facing names from the business plan) ---------- */
+const PILLARS = [
+  {id:'footprint', name:'Green Footprint', desc:"Scores the restaurant's environmental impact: waste reduction, composting, energy efficiency, and eco-packaging."},
+  {id:'sourcing', name:'Responsible Sourcing', desc:'Evaluates how ingredients are sourced: local farms, organic, non-GMO, humane animal practices, and seasonal menus.'},
+  {id:'neighborhood', name:'Neighborhood Impact', desc:'Evaluates community partnerships, charitable giving, support for local schools, events, and neighborhood engagement.'},
+  {id:'workplace', name:'Fair Workplace', desc:'Measures how well the restaurant treats its workers: fair wages, paid leave, inclusive hiring, and profit-sharing.'},
+  {id:'certified', name:'Certified & Verified', desc:'Checks for recognized third-party certifications like B Corp, Green Seal, LEED, or USDA Organic.'},
+  {id:'feeds', name:'Feeds the Community', desc:'Identifies restaurants that donate leftover food to shelters, food banks, or community fridges.', bonus:true}
+];
+const CORE = PILLARS.filter(p=>!p.bonus);
+
+/* ---------- live data (shared database) ---------- */
+let R = [];                 // approved listings, from restaurants/*
+let RECS = [];              // community recommendations, flattened from recs/<uid>
+let VOTES = {};             // recKey -> count
+let MYVOTES = {};           // recKey -> true
+let MYAPPS = [];            // this viewer's self-certification applications
+let MYRECS = [];            // this viewer's recommendations
+let APPS = [];              // all applications (admin only)
+const DB = {sb:null, uid:null, email:'', admin:false, ready:false, loadNote:''};
+
+/* checklist built from the business plan keyword sheet: strong items are worth the full 3 points */
+const PRACTICES = {
+  footprint:{items:['Zero-waste or low-waste practices','Compostable or biodegradable packaging','Composting program','Energy-efficient appliances','Reusable containers or dishware','Recycling program'],
+    strong:'Certified zero-waste or carbon neutral', strong2:'Tracks and reduces food waste (e.g. composting with a hauler, weighing waste)',
+    tip:'Diners care most about food waste and eco-friendly packaging (67% each, Simon-Kucher). Start here.'},
+  sourcing:{items:['Farm-to-table / local ingredients','Seasonal menu','Organic produce','Responsibly raised meat','Fair-trade products','Non-GMO ingredients','Sustainably sourced seafood'],
+    strong:'Publishes named farm and supplier list, or regenerative partners'},
+  neighborhood:{items:['Local nonprofit partnership','Charity dinners or fundraisers','Neighborhood or school events','Pay-what-you-can program','Mentorship or job training','Staff volunteer program'],
+    strong:'Runs a community kitchen or a formal nonprofit partnership'},
+  workplace:{items:['Fair wages above minimum','Living wage for all staff','Paid sick leave','Health benefits','Profit-sharing','Equitable / inclusive hiring','Mental health support','No-tipping model with higher base pay'],
+    strong:'Employee-owned or unionized'},
+  certified:{items:['Certified B Corporation','LEED Certified','Green Restaurant Association member','USDA Organic','Green Seal','Food Made Good','Publishes a sustainability report'],
+    strong:null}
+};
+function scoreChecks(checks){ // {pillar:[idx...], pillar_strong:bool}
+  const s={}; CORE.forEach(p=>{const n=(checks[p.id]||[]).length; s[p.id]=(checks[p.id+'_strong']||checks[p.id+'_strong2'])?3:Math.min(3,n);}); return s;
+}
+const sumS=s=>CORE.reduce((a,p)=>a+(s[p.id]||0),0);
+const uidStr=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const slug=t=>(t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'r')+'-'+Math.random().toString(36).slice(2,6);
+
+/* writes: one at a time per key */
+const queues={};
+function serial(path,fn){ const q=(queues[path]||Promise.resolve()).catch(()=>{}).then(fn); queues[path]=q; return q; }
+async function must(p){ const {data,error}=await p; if(error) throw error; return data; }
+function writeErr(e){ const m=String((e&&(e.message||e.details))||''), c=e&&e.code;
+  if(c==='42501'||/row-level security|permission denied/i.test(m)) return 'You don\'t have permission to do that. Log in again and retry.';
+  if(/JWT|expired/i.test(m)) return 'Your session expired. Log in again and retry.';
+  return 'That didn\'t save. Check your connection and try again.'; }
+
+/* signed-in diner's profile sync (values, saved list, location) */
+let syncT;
+function syncProfile(){ if(!DB.sb||!DB.uid) return; clearTimeout(syncT); syncT=setTimeout(()=>{
+  serial('profile',()=>must(DB.sb.from('profiles').update({prefs:S.prefs,saved:S.saved,location:S.location,bookings:S.bookings.slice(-20)}).eq('id',DB.uid))).catch(()=>{}); },800); }
+
+const FORM_SCREENS=['signupForm','login','profile','recommend','certify','certify2','location','review'];
+function refresh(){ const cur=stack[stack.length-1]; if(!FORM_SCREENS.includes(cur)) render(true); else if(cur==='review'&&!document.activeElement?.matches('textarea,input')) render(true); }
+
+/* row -> app object */
+const restFrom=row=>({...row, researchedAt:row.researched_at, openCheck:row.open_check, createdAt:row.created_at});
+const appFrom=row=>({...(row.entry||{}), aid:row.id, owner:row.owner, status:row.status, note:row.note||'', restaurantId:row.restaurant_id,
+  s:row.reviewed_s||(row.entry||{}).s||{}, submittedAt:row.submitted_at, claimOf:row.claim_of||(row.entry||{}).claimOf||''});
+const recFrom=row=>({...row, key:row.id, rid:row.id, createdAt:row.created_at});
+
+async function loadRestaurants(){ const rows=await must(DB.sb.from('restaurants').select('*').eq('status','live').order('total',{ascending:false}).limit(2000)); R=rows.map(restFrom); }
+async function loadRecs(){ const rows=await must(DB.sb.from('recs').select('id,owner,owner_name,name,hood,city,web,why,rel,pillars,status,votes,created_at').order('created_at',{ascending:false}).limit(500));
+  RECS=rows.map(recFrom); VOTES={}; RECS.forEach(r=>VOTES[r.key]=r.votes||0); MYRECS=RECS.filter(r=>DB.uid&&r.owner===DB.uid); }
+async function loadMine(){ if(!DB.uid){ MYAPPS=[]; MYVOTES={}; return; }
+  const [apps,votes]=await Promise.all([must(DB.sb.from('applications').select('*').eq('owner',DB.uid).order('submitted_at',{ascending:false})),
+    must(DB.sb.from('votes').select('rec_id').eq('user_id',DB.uid))]);
+  MYAPPS=apps.map(appFrom); MYVOTES={}; votes.forEach(v=>MYVOTES[v.rec_id]=true); }
+async function loadAdmin(){ if(!DB.admin){ APPS=[]; return; } const rows=await must(DB.sb.from('applications').select('*').order('submitted_at',{ascending:false}).limit(500)); APPS=rows.map(appFrom); }
+async function loadProfile(){ const p=await must(DB.sb.from('profiles').select('*').eq('id',DB.uid).maybeSingle());
+  S.user={name:(p&&p.name)||'',email:DB.email,zip:(p&&p.zip)||'',phone:(p&&p.phone)||''}; if(!p) return;
+  if(p.prefs&&Object.keys(p.prefs).length) S.prefs={...S.prefs,...p.prefs};
+  S.saved=[...new Set([...(S.saved||[]),...(p.saved||[])])]; if(p.location) S.location=p.location;
+  if(Array.isArray(p.bookings)&&!S.bookings.length) S.bookings=p.bookings;
+  syncProfile(); /* pushes anything saved before logging in up to the account */ }
+async function setSession(session){ const u=session&&session.user||null; DB.uid=u?u.id:null; DB.email=u?u.email:''; DB.admin=false;
+  if(DB.uid){ try{ DB.admin=!!(await must(DB.sb.rpc('is_admin'))); }catch(e){} try{ await loadProfile(); }catch(e){ S.user=S.user||{name:'',email:DB.email,zip:'',phone:''}; } }
+  else S.user=null;
+  await Promise.all([loadMine(),loadAdmin()]).catch(()=>{}); MYRECS=RECS.filter(r=>DB.uid&&r.owner===DB.uid); persistLocal(); }
+async function reloadAll(){ if(!DB.sb) return; try{ await Promise.all([loadRestaurants(),loadRecs(),loadMine(),loadAdmin()]); refresh(); }catch(e){} }
+
+async function initData(){
+  const cfg=window.GF_CONFIG||{};
+  if(!window.supabase||!cfg.url||!cfg.key){ DB.loadNote='offline'; DB.ready=true; refresh(); return; }
+  const recovering=/type=recovery/.test(location.hash);
+  DB.sb=supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  DB.sb.auth.onAuthStateChange((ev,session)=>{ setTimeout(async()=>{ /* deferred: never await Supabase inside this callback */
+    if(ev==='PASSWORD_RECOVERY'){ await setSession(session); return reset('newpass'); }
+    if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='USER_UPDATED'){
+      const uid=session&&session.user?session.user.id:null; if(uid===DB.uid&&ev!=='USER_UPDATED') return;
+      const wasOut=!DB.uid; await setSession(session); loadRecs().catch(()=>{});
+      if(ev==='SIGNED_IN'&&wasOut&&uid){ S.skipped=true; persistLocal(); const cur=stack[stack.length-1];
+        if(['splash','welcome','pillars','values1','values2','location','save','signup','signupForm','login','checkemail'].includes(cur)) return login(); }
+      refresh(); } },0); });
+  const timer=setTimeout(()=>{ if(!DB.ready){ DB.loadNote='slow'; refresh(); } },10000);
+  let session=null; try{ ({data:{session}}=await DB.sb.auth.getSession()); }catch(e){}
+  try{ await Promise.all([loadRestaurants(),loadRecs()]); DB.loadNote=''; }catch(e){ DB.loadNote='error'; }
+  await setSession(session).catch(()=>{});
+  clearTimeout(timer); DB.ready=true;
+  if(recovering&&DB.uid){ history.replaceState(null,'',siteURL()); return reset('newpass'); }
+  if(/access_token=|type=(signup|magiclink|invite|email_change)/.test(location.hash)) history.replaceState(null,'',siteURL());
+  refresh();
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') reloadAll(); });
+}
+const canAdd=()=>!!(DB.sb&&DB.uid);
+function addBlocked(){ return !DB.sb? 'GreenFork can\'t reach its database right now. Check your connection and reload the page.'
+  : !DB.uid? 'Log in or create a free account to recommend or certify restaurants.' : ''; }
+
+/* placeholder image for listings without a photo: brand-color tile with initials */
+function tile(name){ const ini=(name||'?').split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect width="200" height="140" fill="#0a6b38"/><circle cx="170" cy="20" r="70" fill="#5a9e32"/><circle cx="20" cy="140" r="50" fill="#c8d916" opacity=".85"/><text x="100" y="86" font-family="Lexend,Arial,sans-serif" font-size="46" font-weight="600" fill="#fff" text-anchor="middle">${ini.replace(/[<&]/g,'')}</text></svg>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(svg); }
+const ph=r=>IMG[r.photo]||tile(r.name);
+const starsHTML=(r,mode)=>r.verified===false?`<span class="unv" title="Scored from public information">Unverified</span>`:r.rating?`<span class="stars">${stars(r)}<em>${r.rating}${mode==='n'?` (${r.reviews})`:mode==='full'?` · ${r.reviews} reviews`:''}</em></span>`:`<span class="newtag">New on GreenFork</span>`;
+const dt=r=>r.dist!=null?` · ${r.dist} mi`:'';
+const METROS=['Chicago, IL','New York, NY','Los Angeles, CA','Atlanta, GA','Charlotte, NC','Dallas, TX','Denver, CO','Minneapolis, MN','Orlando, FL','Phoenix, AZ'];
+const HERITAGE=['Indigenous-owned','Black-owned','Latino-owned','Asian-owned','Woman-owned','Veteran-owned','Immigrant-owned','LGBTQ+-owned'];
+const heritageChips=(r,small)=>(r.heritage||[]).filter(h=>HERITAGE.includes(h)).map(h=>`<span class="hchip${small?' sm':''}">${esc(h)}</span>`).join('');
+const mOf=r=>r.metro||r.city||'';
+function curMetro(){ const l=(S.location||'').toLowerCase(); return METROS.find(m=>l.includes(m.split(',')[0].toLowerCase()))||null; }
+const metroSel=()=>ui.metro&&ui.metro!=='auto'?ui.metro:(curMetro()||'All');
+const inMetro=r=>{const m=metroSel(); return m==='All'||mOf(r)===m;};
+const TYPES=[['Restaurant','Restaurants'],['Café','Cafés & Coffee'],['Bakery','Bakeries']];
+const tOf=r=>TYPES.some(t=>t[0]===r.type)?r.type:'Restaurant';
+const inType=r=>!ui.vtype||ui.vtype==='All'||tOf(r)===ui.vtype;
+const metroName=()=>{const m=metroSel(); return m==='All'?'you':m.split(',')[0];};
+const STATUS={pending:['In review','mid'],approved:['Listed',''],'needs-info':['More info needed','warn'],declined:['Not listed','off'],open:['Open',''],invited:['Invited to certify','mid'],listed:['Listed',''],dismissed:['Closed','off']};
+const statusPill=s=>{const [l,c]=STATUS[s]||STATUS.pending; return `<span class="stpill ${c}">${l}</span>`;};
+
+/* ---------- articles (screen flow: GreenFork Foodies + Chicago's Newest Green Eatery) ---------- */
+const ARTICLES = [
+ {id:'foodies', title:'How GreenFork Scores a Restaurant', img:'phone', by:'GreenFork Editors', mins:4,
+  body:['Every restaurant on GreenFork is scored on five pillars: Green Footprint, Responsible Sourcing, Neighborhood Impact, Fair Workplace, and Certified & Verified. Each pillar is worth up to 3 points, for a GreenFork Score out of 15.',
+        'A specific, documented practice earns a point. Some practices are strong enough to earn the full 3 on their own, like being employee-owned, publishing the names of the farms you buy from, or running a community kitchen. Third-party certifications count most when we can confirm them with the certifier.',
+        'Restaurants that donate leftover food to shelters, food banks, or community fridges also earn the Feeds the Community badge.']},
+ {id:'newest', title:'Verified vs. Unverified Listings', img:'bean', by:'GreenFork Editors', mins:3,
+  body:['Some listings are marked Unverified. We scored those from public information only, such as the restaurant\'s own website, its Michelin or certifier listings, and local press. Every one links to its sources.',
+        'When a restaurant self-certifies and our team reviews it, the Unverified label comes off. If you own or manage a listed restaurant, open its page and tap Claim and certify.']},
+ {id:'hotdog', title:'Know a Place That Belongs Here?', img:'hotdog', by:'GreenFork Editors', mins:2,
+  body:['GreenFork grows through diners. If a restaurant you love composts, buys from local farms, pays its people well, or gives back to its neighborhood, recommend it under Add.',
+        'Other diners can +1 your pick, and the most-requested restaurants get invited to self-certify first.']}
+];
+
+/* ---------- state ---------- */
+const KEY='greenfork_v1';
+const fresh = ()=>({prefs:{footprint:true,sourcing:true,neighborhood:true,workplace:true,certified:true,feeds:true}, location:'', user:null, saved:[], bookings:[]});
+let S = fresh();
+try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(), JSON.parse(raw)); }catch(e){}
+function persistLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function persist(){ persistLocal(); syncProfile(); }
+
+let stack=['splash'], params={}, ui={q:'',cuisine:'All',sort:'match',maxDist:99,savedQ:'',savedHood:'All',metro:'auto',heritage:'All',vtype:'All'};
+const app=document.getElementById('app');
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=r=>CORE.reduce((a,p)=>a+r.s[p.id],0);
+const tier=t=>t>=10?['High Sustainability Performer','']:t>=5?['GreenFork Listed','mid']:['Under Review','mid'];
+function match(r){ // weight the pillars the diner said matter most
+  const on=CORE.filter(p=>S.prefs[p.id]); let m=on.length? on.reduce((a,p)=>a+r.s[p.id],0)/(on.length*3) : total(r)/15;
+  if(S.prefs.feeds && r.feeds) m+=.08; return m;
+}
+const stars=r=>{const f=Math.round(r.rating); return '★'.repeat(f)+'☆'.repeat(5-f)};
+const badge=(id,on,cls='badge')=>`<img class="${cls}${on?'':' off'}" src="${IMG[id]}" alt="${esc(PILLARS.find(p=>p.id===id).name)}${on?'':' (not scored)'}">`;
+const iconRow=r=>`<div class="icons">${PILLARS.map(p=>`<img class="${(p.bonus?r.feeds:r.s[p.id]>0)?'':'off'}" src="${IMG[p.id]}" alt="${esc(p.name)}" title="${esc(p.name)}${p.bonus?'':': '+r.s[p.id]+'/3'}">`).join('')}</div>`;
+const isSaved=id=>S.saved.includes(id);
+const city=()=>S.location||'Chicago, IL';
+const firstName=()=>S.user?S.user.name.split(' ')[0]:'';
+const SV={
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+ explore:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor"/></svg>',
+ bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+ bmf:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4l8 7-8 7v-4.2C8.5 13.8 5 15.6 2 20c1-6 4.5-10.6 12-11.6z"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+ apple:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.200.8c1.300 0 2.100-1.200 2.900-2.400.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.400-.9-2.400-3.500zM14 5.500c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1 .1 2.100-.5 2.800-1.300z"/></svg>',
+ google:'<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.400-.2-2H12v3.800h5.600a4.800 4.800 0 01-2.100 3.200v2.600h3.400c2-1.800 3.100-4.500 3.100-7.600z"/><path fill="#34A853" d="M12 22c2.800 0 5.200-.9 6.900-2.500l-3.400-2.600c-.9.600-2.100 1-3.500 1-2.700 0-5-1.800-5.800-4.300H2.700v2.700A10 10 0 0012 22z"/><path fill="#FBBC05" d="M6.200 13.600a6 6 0 010-3.800V7.100H2.700a10 10 0 000 9.200z"/><path fill="#EA4335" d="M12 6c1.500 0 2.900.5 4 1.500l3-3A10 10 0 002.700 7.100l3.500 2.700C7 7.800 9.300 6 12 6z"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path fill="#fff" d="M13.200 20v-6h2l.3-2.400h-2.300v-1.500c0-.7.200-1.200 1.200-1.200h1.200V6.800c-.2 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.800H8.800V14h2v6z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+const markPlate=(size)=>`<div class="plate" style="width:${size}px;height:${size}px"><img src="${IMG.mark}" alt="" style="width:${Math.round(size*.92)}px;height:${Math.round(size*.92)}px"></div>`;
+const logoBlock=(size,extra='')=>`<div style="${extra}display:flex;flex-direction:column;align-items:center;gap:8px">${markPlate(size)}<div class="wordmark">GreenFork</div><div class="tagline">BECAUSE WHERE YOU EAT MATTERS</div></div>`;
+const top=(opts={})=>`<div class="topbar">${opts.back===false?'<span></span>':`<button class="iconbtn" data-act="back" aria-label="Back">${SV.back}</button>`}${opts.home?`<button class="iconbtn homebtn" data-go="${S.user||S.skipped?'home':'welcome'}" aria-label="Home">${SV.home}</button>`:'<span></span>'}</div>`;
+const steps=n=>`<div class="steps" aria-label="Step ${n} of 5">${[1,2,3,4,5].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>`;
+const NAVS=[['home','Explore',SV.explore],['saved','Saved',SV.bm],['add','Add',SV.plus],['profile','Profile',SV.user],['refer','Refer',SV.share]];
+const nav=cur=>`<nav class="nav">${NAVS.map(([id,l,ic])=>`<button class="${cur===id?'on':''}" data-tab="${id}">${ic}<span>${l}</span></button>`).join('')}</nav>`;
+
+/* ---------- screens ---------- */
+const V={};
+V.splash=()=>`<div class="screen splash" style="background-image:url(&quot;${IMG.map}&quot;)" data-go="welcome" role="button" aria-label="Continue">
+  <div class="inner">${markPlate(210)}<div class="wordmark">GreenFork</div><div class="tagline">BECAUSE WHERE YOU EAT MATTERS</div></div>
+  <div class="tap">Tap to begin</div></div>`;
+
+V.welcome=()=>`<div class="screen">${logoBlock(120,'margin-top:18px;')}
+  <p style="text-align:center;font-size:16px;margin:26px 4px 6px">Find restaurants that care, for the planet and their people.</p>
+  <p class="sub" style="font-size:15px">GreenFork connects you to spots that source locally, treat staff fairly, and give back to the community.</p>
+  <div class="grow"></div>
+  <div class="stack"><button class="btn" data-go="pillars">Get Started</button><button class="btn dark" data-go="login">Log In</button></div></div>`;
+
+V.pillars=()=>`<div class="screen">${top({home:false})}
+  <h1 class="title">We rate our restaurants on 6 pillars</h1>
+  <div class="plist">${PILLARS.map(p=>`<div class="prow">${badge(p.id,true)}<b>${p.name}${p.bonus?' <span class="meta">(bonus)</span>':''}</b></div>`).join('')}</div>
+  <p class="sub" style="margin-top:0">Each core pillar is worth up to 3 points, for a GreenFork Score out of 15.</p>
+  <div class="grow"></div><button class="btn" data-go="values1">Next</button>${steps(1)}</div>`;
+
+const toggles=ids=>ids.map(id=>{const p=PILLARS.find(x=>x.id===id);return `<div class="toggle-row"><label class="tg"><input type="checkbox" id="pref-${id}" data-pref="${id}" ${S.prefs[id]?'checked':''} aria-label="${esc(p.name)}"><span></span></label>
+  <div><div class="prow">${badge(id,S.prefs[id])}<b>${p.name}</b></div><p>${p.desc}</p></div></div>`}).join('');
+V.values1=()=>`<div class="screen">${top()}<h1 class="title">Tell Us What's Important To You</h1>
+  <p class="sub">Turn on the pillars you care about. We'll put matching restaurants first.</p>
+  <div style="margin-top:10px">${toggles(['footprint','sourcing','neighborhood'])}</div>
+  <div class="grow"></div><button class="btn" data-go="values2">Next</button>${steps(2)}</div>`;
+V.values2=()=>`<div class="screen">${top()}<h1 class="title">Tell Us What's Important To You</h1>
+  <p class="sub">${CORE.filter(p=>S.prefs[p.id]).length} of 5 core pillars selected</p>
+  <div style="margin-top:10px">${toggles(['workplace','certified','feeds'])}</div>
+  <div class="grow"></div><button class="btn" data-go="location">Show Restaurants</button>${steps(3)}</div>`;
+
+V.location=()=>`<div class="screen">${top()}<h1 class="title">Select Your Location</h1>
+  <div class="pin">${SV.pin}</div>
+  <input class="input" id="loc" placeholder="Enter City, State, or Zip Code" value="${esc(S.location)}" autocomplete="postal-code" style="text-align:center">
+  <div class="quick">${METROS.map(c=>`<button class="chip ${S.location===c?'on':''}" data-loc="${c}">${c}</button>`).join('')}</div>
+  <p class="fine" style="margin-top:14px">The live app will auto-detect your location. GreenFork is starting in these 10 cities.</p>
+  <div class="grow"></div><button class="btn" data-act="setloc">Continue</button>${steps(4)}</div>`;
+
+V.save=()=>`<div class="screen">${top()}<div style="margin-top:10px">${markPlate(110)}</div>
+  <h1 class="title" style="margin-top:16px">Want To Save Your Values?</h1>
+  <p class="sub" style="font-size:15px;color:var(--ink)">Create a profile so you never have to choose your filters again.</p>
+  <ul class="checks"><li>Save your favorite filters</li><li>Bookmark top restaurants</li><li>Get personalized recommendations</li></ul>
+  <div class="grow"></div><div class="stack"><button class="btn" data-go="signup">Create Account</button><button class="btn ghost" data-act="skip">Skip For Now</button></div>${steps(5)}</div>`;
+
+const SOCIAL_LABEL={google:['Google','google'],apple:['Apple','apple'],facebook:['Facebook','fb']};
+V.signup=()=>`<div class="screen">${top()}<h1 class="title">Create New Account</h1>
+  <div class="stack" style="margin-top:26px">
+   ${((window.GF_CONFIG||{}).social||[]).filter(p=>SOCIAL_LABEL[p]).map(p=>`<button class="social" data-act="oauth" data-p="${p}">${SV[SOCIAL_LABEL[p][1]]} Continue with ${SOCIAL_LABEL[p][0]}</button>`).join('')}
+   <button class="social" data-go="signupForm">${SV.mail} Sign up with Email</button></div>
+  <p class="fine" style="margin-top:12px">By continuing, you agree to GreenFork's User Agreement and Privacy Policy.</p>
+  <div class="grow"></div><button class="link" data-go="login" style="align-self:center">Already registered? Log in here.</button></div>`;
+
+V.signupForm=()=>`<div class="screen">${top()}<h1 class="title">Create New Account</h1>
+  <p class="sub"><button class="link" data-go="login">Already registered? Log in here.</button></p>
+  <form id="sform" class="stack" style="margin-top:14px" novalidate>
+   <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" required autocomplete="name" placeholder="Your name"></div>
+   <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+   <div class="field"><label for="f-pass">Password</label><input class="input" id="f-pass" type="password" required autocomplete="new-password" placeholder="At least 8 characters"></div>
+   <div class="row2"><div class="field"><label for="f-zip">Zip Code</label><input class="input" id="f-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="60607"></div>
+   <div class="field"><label for="f-phone">Phone</label><input class="input" id="f-phone" type="tel" autocomplete="tel" placeholder="Optional"></div></div>
+   <div class="err" id="ferr"></div>
+   <button class="btn" type="submit">Submit</button></form></div>`;
+
+V.checkemail=()=>`<div class="screen">${top({back:false,home:true})}<div class="okmark" style="margin-top:40px">${SV.check}</div>
+  <h1 class="title">Check Your Email</h1><p class="sub" style="font-size:15px">We sent a link to <b>${esc(params.email||'your inbox')}</b>. Tap it to confirm your account, and you'll come right back here signed in.</p>
+  <p class="fine">Don't see it? Check your spam folder.</p>
+  <div class="grow"></div><button class="btn ghost" data-go="login">Back to Log In</button></div>`;
+
+V.newpass=()=>`<div class="screen">${top({back:false,home:true})}<div style="margin-top:6px">${markPlate(92)}</div><h1 class="title" style="margin-top:14px">Choose a New Password</h1>
+  <form id="npform" class="stack" style="margin-top:22px" novalidate>
+   <div class="field"><label for="np-pass">New password</label><input class="input" id="np-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+   <div class="err" id="nperr"></div><button class="btn" type="submit">Save Password</button></form></div>`;
+
+V.login=()=>`<div class="screen">${top()}<div style="margin-top:6px">${markPlate(92)}</div><h1 class="title" style="margin-top:14px">Welcome Back</h1>
+  <form id="lform" class="stack" style="margin-top:22px" novalidate>
+   <div class="field"><label for="l-email">Email</label><input class="input" id="l-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+   <div class="field"><label for="l-pass">Password</label><input class="input" id="l-pass" type="password" autocomplete="current-password"></div>
+   <div class="err" id="lerr"></div><button class="btn" type="submit">Log In</button></form>
+  <button class="link" data-act="forgot" style="align-self:center;margin-top:10px">Forgot password?</button>
+  <div class="grow"></div>
+  <div class="stack" style="margin-top:18px">${((window.GF_CONFIG||{}).social||[]).filter(p=>SOCIAL_LABEL[p]).map(p=>`<button class="social" data-act="oauth" data-p="${p}">${SV[SOCIAL_LABEL[p][1]]} Continue with ${SOCIAL_LABEL[p][0]}</button>`).join('')}<button class="link" data-go="signup" style="align-self:center">New here? Create an account</button></div></div>`;
+
+function sorted(list){
+  const by={match:(a,b)=>match(b)-match(a), score:(a,b)=>total(b)-total(a), rating:(a,b)=>(b.rating||0)-(a.rating||0), distance:(a,b)=>(a.dist??99)-(b.dist??99)}[ui.sort];
+  return list.slice().sort(by);
+}
+function filtered(){
+  const q=ui.q.trim().toLowerCase();
+  return R.filter(r=>inMetro(r)&&inType(r)&&(ui.heritage==='All'||(r.heritage||[]).includes(ui.heritage))&&(ui.cuisine==='All'||r.cuisine===ui.cuisine)&&(r.dist==null?ui.maxDist>=99:r.dist<=ui.maxDist)&&
+    (!q||[r.name,r.cuisine,r.hood].join(' ').toLowerCase().includes(q)));
+}
+const cardHTML=(r,opts={})=>{const t=total(r);return `<div style="position:relative"><button class="card" data-open="${r.id}">
+  <img class="ph" src="${ph(r)}" style="object-position:${r.pos}" alt="">
+  <div style="min-width:0"><h4>${esc(r.name)}</h4><div class="meta">${esc([r.cuisine,r.hood].filter(Boolean).join(' · '))}${dt(r)}</div>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span class="scorepill">GF ${t}/15</span>${starsHTML(r)}</div>${iconRow(r)}${(r.heritage||[]).length?`<div class="hrow">${heritageChips(r,1)}</div>`:''}</div></button>
+  ${opts.del?`<button class="row-del" data-unsave="${r.id}" aria-label="Remove ${esc(r.name)} from saved">${SV.trash}</button>`
+           :`<button class="save-mini" data-save="${r.id}" aria-label="${isSaved(r.id)?'Remove from':'Add to'} saved">${isSaved(r.id)?SV.bmf:SV.bm}</button>`}</div>`};
+const premiumHTML=r=>{const t=total(r);return `<div style="position:relative"><button class="card premium" data-open="${r.id}">
+  <img class="hero" src="${ph(r)}" alt=""><span class="tag">Premium · Certified</span>
+  <div class="body"><h4 style="font-size:17px">${esc(r.name)}</h4><div class="meta">${esc([r.cuisine,r.hood].filter(Boolean).join(' · '))}${dt(r)} · ${r.price}</div>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="scorepill">GF ${t}/15</span>${starsHTML(r,'n')}</div>${iconRow(r)}${(r.heritage||[]).length?`<div class="hrow">${heritageChips(r,1)}</div>`:''}</div></button>
+  <button class="save-mini" data-save="${r.id}" aria-label="${isSaved(r.id)?'Remove from':'Add to'} saved">${isSaved(r.id)?SV.bmf:SV.bm}</button></div>`};
+
+V.home=()=>{const RM=R.filter(r=>inMetro(r)&&inType(r)); const top3=sorted(RM.filter(r=>!r.premium)).slice(0,3); const sp=RM.find(r=>r.spotlight)||RM.slice().sort((a,b)=>(b.s.neighborhood||0)-(a.s.neighborhood||0))[0];const pr=RM.find(r=>r.premium);
+  const loc=city(); const missing=S.location&&!curMetro()&&(!ui.metro||ui.metro==='auto');
+  return `<div class="screen with-nav"><div class="brandrow"><div class="wordmark">GreenFork</div>${markPlate(40)}</div>
+  <h1 class="hello">${S.user?`Welcome back,<br>${esc(firstName())}!`:'Welcome to GreenFork!'}</h1>
+  <p style="margin:6px 0 10px;color:var(--muted)">Here's what's good near ${esc(metroName())} that matches your values.${missing?` <br><small>GreenFork isn't in ${esc(loc)} yet, so you're seeing every city.</small>`:''}</p>
+  <div class="filters" style="padding-top:0;margin-bottom:10px" role="group" aria-label="City">${['All',...METROS].map(m=>`<button class="chip ${metroSel()===m?'on':''}" data-metro="${m}">${m==='All'?'All cities':m.split(',')[0]} <small>${R.filter(r=>m==='All'||mOf(r)===m).length}</small></button>`).join('')}</div>
+  <div class="seg3" role="group" aria-label="Type of place">${[['All','All'],...TYPES].map(([v,l])=>`<button class="${(ui.vtype||'All')===v?'on':''}" data-vtype="${v}" aria-pressed="${(ui.vtype||'All')===v}">${l}</button>`).join('')}</div>
+  <label class="search" for="homeq">${SV.search}<input id="homeq" placeholder="Search restaurants, cuisine, neighborhood" data-act="homesearch"></label>
+  ${dataNote()}
+  ${sp?`<div class="sect"><h3>Featured Spotlight</h3></div>
+  <button class="spot" data-open="${sp.id}">${markPlate(52)}<div><div class="k">${sp.spotlight?'Community Hero of the Month':'Top Neighborhood Impact score'}</div><strong>${esc(sp.name)}</strong><small>${esc([sp.hood,mOf(sp).split(',')[0]].filter(Boolean).join(' · '))}${sp.spotlight?' · trains young cooks and feeds neighbors':''}</small></div></button>`:''}
+  <div class="sect"><h3>Your GreenFork Matches</h3><button data-go="results">See all</button></div>
+  <div class="list">${pr?premiumHTML(pr):''}${top3.map(r=>cardHTML(r)).join('')}</div>
+  <button class="certcta" data-act="startcert">${badge('certified',true)}<span><b>Own a restaurant that does good?</b><small>Self-certify and get listed on GreenFork.</small></span></button>
+  <div class="sect"><h3>GreenFork Foodies</h3></div>
+  <div class="articles">${ARTICLES.map(a=>`<button class="acard" data-article="${a.id}"><img src="${IMG[a.img]}" alt=""><div>${esc(a.title)}<small>${a.mins} min read</small></div></button>`).join('')}</div>
+  ${S.user?'':`<button class="btn ghost" style="margin-top:20px" data-go="save">Save your values with a free account</button>`}
+  </div>${nav('home')}`};
+
+V.results=()=>{const cuisines=['All',...new Set(R.filter(inMetro).map(r=>r.cuisine))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));const list=sorted(filtered());const prem=list.filter(r=>r.premium),rest=list.filter(r=>!r.premium);
+  return `<div class="screen with-nav">${top({home:true})}
+  <label class="search" for="rq">${SV.search}<input id="rq" placeholder="Search" value="${esc(ui.q)}" data-act="rsearch"></label>
+  <div class="filters" role="group" aria-label="Filters">
+   <select class="chip" id="f-sort" data-ui="sort" aria-label="Sort">${[['match','Best match for you'],['score','Most sustainable'],['rating','Top rated'],['distance','Nearest']].map(([v,l])=>`<option value="${v}" ${ui.sort===v?'selected':''}>${l}</option>`).join('')}</select>
+   <select class="chip" id="f-metro" data-ui="metro" aria-label="City">${['All',...METROS].map(m=>`<option value="${m}" ${metroSel()===m?'selected':''}>${m==='All'?'All cities':m}</option>`).join('')}</select>
+   <select class="chip" id="f-cuisine" data-ui="cuisine" aria-label="Cuisine">${cuisines.map(c=>`<option ${ui.cuisine===c?'selected':''}>${c}</option>`).join('')}</select>
+   <select class="chip" id="f-vtype" data-ui="vtype" aria-label="Type of place">${[['All','All places'],...TYPES].map(([v,l])=>`<option value="${v}" ${(ui.vtype||'All')===v?'selected':''}>${l}</option>`).join('')}</select>
+   <select class="chip" id="f-heritage" data-ui="heritage" aria-label="Ownership">${['All',...HERITAGE].map(h=>`<option value="${h}" ${ui.heritage===h?'selected':''}>${h==='All'?'Any ownership':h}</option>`).join('')}</select>
+   <select class="chip" id="f-dist" data-ui="maxDist" aria-label="Distance">${[[99,'Any distance'],[2,'Within 2 mi'],[5,'Within 5 mi']].map(([v,l])=>`<option value="${v}" ${+ui.maxDist===v?'selected':''}>${l}</option>`).join('')}</select>
+  </div>
+  <div class="count">${list.length} restaurant${list.length===1?'':'s'} ${metroSel()==='All'?'in all cities':'in '+esc(metroName())}</div>
+  <div class="list">${prem.map(premiumHTML).join('')}${rest.map(r=>cardHTML(r)).join('')}</div>
+  ${list.length?'':`<div class="empty">No restaurants match those filters.<br><button class="link" data-act="clearf">Clear filters</button></div>`}
+  <p class="demo-banner">Pillar icons are green when scored and grey when there is no score yet.</p>
+  </div>${nav('home')}`};
+
+V.detail=()=>{const r=R.find(x=>x.id===params.id); if(!r) return `<div class="screen">${top({home:true})}<div class="empty">This listing isn't available anymore.</div></div>`; const t=total(r);const [tn,tc]=tier(t);const C=2*Math.PI*36;
+  return `<div class="screen detail"><div class="dhero"><img src="${ph(r)}" style="object-position:${r.pos}" alt="${esc(r.name)}">
+   <div class="topbar"><button class="iconbtn" data-act="back" aria-label="Back">${SV.back}</button><button class="iconbtn" data-go="home" aria-label="Home">${SV.home}</button></div></div>
+  <div class="dbody"><div class="dhead">${markPlate(76)}<div style="min-width:0"><h2>${esc(r.name)}</h2>${(r.heritage||[]).length?`<div class="hrow" style="margin:4px 0">${heritageChips(r)}</div>`:''}
+   <div>${starsHTML(r,'full')}</div></div></div>
+   ${r.premium?'<div style="margin-top:10px"><span class="tag" style="position:static">Premium · Paid-Certified</span></div>':''}
+   <div class="scorebox"><div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--line)" stroke-width="8"/>
+     <circle cx="42" cy="42" r="36" fill="none" stroke="var(--leaf)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*t/15} ${C}"/></svg>
+     <b><span>${t}<small>of 15</small></span></b></div>
+    <div><div class="meta" style="text-transform:uppercase;letter-spacing:.1em;font-size:11px">GreenFork Score</div>
+     <span class="tier ${tc}">${tn}</span>${r.verified===false?' <span class="unv">Unverified</span>':''}<div class="meta" style="margin-top:6px">${Math.round(match(r)*100>100?100:match(r)*100)}% match with your values</div></div></div>
+   <div>${CORE.map(p=>`<div class="pbar">${badge(p.id,r.s[p.id]>0,'')}<div style="min-width:0"><div class="nm"><span>${p.name}</span><span class="pts">${r.s[p.id]}/3</span></div>
+     <div class="dots">${[1,2,3].map(i=>`<i class="${i<=r.s[p.id]?'on':''}"></i>`).join('')}</div><div class="ev">${(r.ev||{})[p.id]?esc(r.ev[p.id]):'No public evidence found yet'}</div></div><span></span></div>`).join('')}</div>
+   ${r.verified===false?`<div class="notice"><b>Scored from public information.</b> We built this score from the restaurant's own website and press coverage. The restaurant hasn't confirmed it yet. <button class="link" data-act="claim" style="padding:2px 0">Own this restaurant? Claim and certify it.</button></div>`:''}
+   ${r.feeds?`<div class="ribbon"><img src="${IMG.feeds}" alt=""><div><b>Feeds the Community</b><br>Donates leftover food to shelters, food banks, or community fridges.</div></div>`:''}
+   <h3 style="font-size:17px;margin-top:20px">About</h3><p style="margin:6px 0;color:var(--muted)">${esc(r.about)}</p>
+   <div class="facts"><div><small>${tOf(r)==='Restaurant'?'Cuisine':'Type'}</small>${esc(tOf(r)==='Restaurant'?r.cuisine:(tOf(r)==='Café'?'Café or coffee shop':'Bakery'))}</div><div><small>Price</small>${r.price||'—'}</div><div><small>Neighborhood</small>${esc(r.hood)}</div><div><small>${r.dist!=null?'Distance':'City'}</small>${r.dist!=null?r.dist+' mi':esc(mOf(r))}</div></div>
+   ${(r.certs||[]).length?`<div><small class="meta" style="text-transform:uppercase;letter-spacing:.1em;font-size:11px">Certifications</small><div class="certs">${r.certs.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`:''}
+   ${r.web?`<p class="fine" style="margin-top:14px;user-select:all">${esc(r.web)}</p>`:''}<p class="fine" style="margin-top:6px">${esc([r.addr,mOf(r)].filter(Boolean).join(' · '))}${r.sample?' · Sample listing':r.source==='self-certified'?' · Self-certified, reviewed by GreenFork':''}</p>
+   ${(r.sources||[]).length?`<h3 style="font-size:15px;margin-top:16px">Sources</h3><ul class="srcs">${r.sources.map(x=>/^https?:\/\//.test(x.url)?`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`:'').join('')}</ul>`:''}
+   ${DB.admin?`<button class="link" data-act="rmlisting" style="color:var(--danger);display:block;margin:6px auto 0">Remove this listing</button>`:''}</div>
+  <div class="grow"></div>
+  <div class="sticky-cta"><button class="save" data-save="${r.id}" aria-label="${isSaved(r.id)?'Remove from':'Add to'} saved">${isSaved(r.id)?SV.bmf:SV.bm}</button>${/^https?:\/\//.test(r.web||'')?`<a class="btn" href="${esc(r.web)}" target="_blank" rel="noopener noreferrer" style="flex:1;text-decoration:none">Visit Website</a>`:`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([r.name,r.addr||mOf(r)].join(' '))}" target="_blank" rel="noopener noreferrer" style="flex:1;text-decoration:none">Get Directions</a>`}</div></div>`};
+
+V.saved=()=>{const items=R.filter(r=>isSaved(r.id));const hoods=['All',...new Set(items.map(r=>r.hood))];const q=ui.savedQ.toLowerCase();
+  const shown=items.filter(r=>(ui.savedHood==='All'||r.hood===ui.savedHood)&&(!q||[r.name,r.cuisine,r.hood].join(' ').toLowerCase().includes(q)));
+  return `<div class="screen with-nav">${top({back:false,home:true})}<div>${markPlate(64)}</div><h1 class="title" style="margin:10px 0 14px">My Saved GreenForks</h1>
+  ${items.length?`<label class="search" for="sq">${SV.search}<input id="sq" placeholder="Search saved" value="${esc(ui.savedQ)}" data-act="ssearch"></label>
+  <div class="filters">${hoods.map(h=>`<button class="chip ${ui.savedHood===h?'on':''}" data-shood="${esc(h)}">${esc(h)}</button>`).join('')}</div>
+  <div class="list" style="margin-top:8px">${shown.map(r=>cardHTML(r,{del:true})).join('')||'<div class="empty">Nothing saved matches that search.</div>'}</div>`
+  :`<div class="empty">You haven't saved any restaurants yet. Tap the bookmark on any listing to keep it here.<br><br><button class="btn" data-go="results">Explore restaurants</button></div>`}
+  ${S.user?'':items.length?'<p class="fine" style="margin-top:14px">Create an account to keep your saved list on every device.</p>':''}
+  </div>${nav('saved')}`};
+
+V.profile=()=>{if(!S.user) return `<div class="screen with-nav">${top({back:false,home:true})}<div style="margin-top:8px">${markPlate(96)}</div>
+  <h1 class="title" style="margin-top:14px">Make GreenFork yours</h1><p class="sub">Create a profile to save your values, bookmark restaurants, and get recommendations.</p>
+  <div class="grow"></div><div class="stack"><button class="btn" data-go="signup">Create Account</button><button class="btn dark" data-go="login">Log In</button></div></div>${nav('profile')}`;
+  const u=S.user;const ini=(u.name||u.email||'?').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  return `<div class="screen with-nav"><div class="avatar" aria-hidden="true">${esc(ini)}</div>
+  <form id="pform" class="stack" style="margin-top:12px" novalidate>
+   <div class="field"><label for="p-name">Name</label><input class="input" id="p-name" value="${esc(u.name)}" autocomplete="name"></div>
+   <div class="field"><label for="p-email">Email</label><input class="input" id="p-email" type="email" value="${esc(u.email)}" autocomplete="email"></div>
+   <div class="field"><label for="p-pass">Password</label><input class="input" id="p-pass" type="password" placeholder="Leave blank to keep current" autocomplete="new-password"></div>
+   <div class="field"><label for="p-zip">Zip Code</label><input class="input" id="p-zip" value="${esc(u.zip||'')}" inputmode="numeric" maxlength="5"></div>
+   <div class="err" id="perr"></div><button class="btn ghost" type="submit" style="font-weight:600">Update</button></form>
+  <div class="sect"><h3>My values</h3><button data-go="values1">Edit</button></div>
+  <div class="icons" style="gap:8px">${PILLARS.map(p=>badge(p.id,S.prefs[p.id])).join('')}</div>
+  ${S.bookings.length?`<div class="sect"><h3>Upcoming reservations</h3></div><div class="list">${S.bookings.slice(-3).reverse().map(b=>`<div class="card" style="grid-template-columns:1fr"><div><h4>${esc(b.name)}</h4><div class="meta">${esc(b.date)} at ${esc(b.time)} · party of ${b.size}</div></div></div>`).join('')}</div>`:''}
+  <div class="stack" style="margin-top:20px"><button class="btn" data-tab="saved">Saved GreenForks</button><button class="link" data-act="logout" style="align-self:center">Log out</button></div>
+  </div>${nav('profile')}`};
+
+V.refer=()=>{const code=(S.user&&firstName()?firstName():'GREEN').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6)+'-'+(S.user?'2026':'FORK');const link=location.origin+'/?ref='+encodeURIComponent(code.toLowerCase());
+  return `<div class="screen with-nav">${top({back:false,home:true})}<div>${markPlate(96)}</div>
+  <h1 class="title" style="margin-top:14px">Share GreenFork</h1><p class="sub" style="font-size:15px">Know someone who cares where their dining dollars go? Send them your invite.</p>
+  <div class="refer-box" style="margin-top:20px"><div class="meta">Your invite code</div><div class="code">${esc(code)}</div>
+   <div class="linkline"><input class="input" id="reflink" value="${esc(link)}" readonly aria-label="Invite link"><button class="btn" style="width:auto;padding:0 16px;font-size:15px" data-act="copy">Copy</button></div>
+   <div class="err" id="copied" style="color:var(--forest-text)"></div></div>
+  <ul class="checks" style="margin-top:22px"><li>Friends get personalized matches from day one</li><li>Every invite helps us add more restaurants near you</li></ul>
+  </div>${nav('refer')}`};
+
+V.article=()=>{const a=ARTICLES.find(x=>x.id===params.id);const more=ARTICLES.filter(x=>x.id!==a.id);
+  return `<div class="screen article">${top({home:true})}<div class="byline">${esc(a.by)} | ${a.mins} min read</div><h1>${esc(a.title)}</h1>
+  <img src="${IMG[a.img]}" alt="">${a.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+  ${a.id==='hotdog'?'<button class="btn" data-tab="add" style="margin-top:8px">Recommend a Restaurant</button>':''}
+  <div class="sect"><h3>More from GreenFork Foodies</h3></div>
+  <div class="list">${more.map(m=>`<button class="card" data-article="${m.id}"><img class="ph" src="${IMG[m.img]}" alt=""><div><h4>${esc(m.title)}</h4><div class="meta">${m.mins} min read</div></div></button>`).join('')}</div></div>`};
+
+/* ---------- render & routing ---------- */
+const TABS=['home','saved','add','profile','refer'];
+let lastScreen=null;
+function render(keep){ const cur=stack[stack.length-1]; const sc=app.querySelector('.screen'); const y=(keep||cur===lastScreen)&&sc?sc.scrollTop:0;
+  const keepToast=app.querySelector('.toast'); app.innerHTML=(V[cur]||V.home)(); const ns=app.querySelector('.screen'); if(ns&&cur===lastScreen) ns.scrollTop=y; if(keepToast) app.appendChild(keepToast); lastScreen=cur; markJump(cur); }
+function go(name,p){ params=p||{}; lastScreen=null; if(TABS.includes(name)&&TABS.includes(stack[stack.length-1])) stack[stack.length-1]=name; else stack.push(name); if(stack.length>30) stack=stack.slice(-30); render(); }
+function back(){ if(stack.length>1){stack.pop(); render();} }
+function reset(to){ stack=[to]; params={}; render(); }
+function toast(msg,undo){ document.querySelectorAll('.toast').forEach(t=>t.remove()); const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status');
+  t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button>Undo</button>':''}`; app.appendChild(t); if(undo) t.querySelector('button').onclick=()=>{undo();t.remove()}; setTimeout(()=>t.remove(),3500); }
+function login(){ S.skipped=true; persistLocal(); reset('home'); toast(S.user&&S.user.name?`Signed in as ${S.user.name}`:'Signed in'); }
+const siteURL=()=>location.origin+location.pathname;
+function authErr(e){ const m=String((e&&(e.message||e.error_description))||'');
+  if(/invalid login credentials/i.test(m)) return 'That email and password don\'t match. Try again, or reset your password.';
+  if(/email not confirmed/i.test(m)) return 'Confirm your email first. We sent you a link when you signed up.';
+  if(/already registered|already exists/i.test(m)) return 'That email already has an account. Log in instead.';
+  if(/rate limit|too many/i.test(m)) return 'Too many tries. Wait a few minutes and try again.';
+  if(/password/i.test(m)) return m;
+  return 'Something went wrong. Check your connection and try again.'; }
+function toggleSave(id){ const r=R.find(x=>x.id===id)||{name:'restaurant'}; if(isSaved(id)){S.saved=S.saved.filter(x=>x!==id); persist(); render(); toast(`Removed ${r.name}`,()=>{S.saved.push(id);persist();render();});}
+  else{S.saved.push(id); persist(); render(); toast(`Saved ${r.name}`);} }
+
+
+app.addEventListener('click',e=>{
+  const el=e.target.closest('[data-go],[data-act],[data-tab],[data-open],[data-save],[data-unsave],[data-loc],[data-metro],[data-vtype],[data-article],[data-shood]'); if(!el||el.closest('.scrim'))return;
+  const d=el.dataset;
+  if(d.save){e.stopPropagation(); return toggleSave(d.save);}
+  if(d.unsave){return toggleSave(d.unsave);}
+  if(d.open) return go('detail',{id:d.open});
+  if(d.article) return go('article',{id:d.article});
+  if(d.tab) return go(d.tab);
+  if(d.metro){ui.metro=d.metro; return render(true);}
+  if(d.vtype){ui.vtype=d.vtype; return render(true);}
+  if(d.loc){S.location=d.loc; ui.metro='auto'; persist(); document.getElementById('loc').value=d.loc; document.querySelectorAll('[data-loc]').forEach(b=>b.classList.toggle('on',b===el)); return;}
+  if(d.shood!==undefined){ui.savedHood=d.shood; return render();}
+  if(d.go) return go(d.go);
+  switch(d.act){
+    case 'back': return back();
+    case 'setloc': {const v=document.getElementById('loc').value.trim(); S.location=v||'Chicago, IL'; ui.metro='auto'; persist(); return S.user?reset('home'):go('save');}
+    case 'skip': S.skipped=true; persist(); return reset('home');
+    case 'oauth': return DB.sb?DB.sb.auth.signInWithOAuth({provider:d.p,options:{redirectTo:siteURL()}}).then(({error})=>{ if(error) toast(authErr(error)); }):toast('Sign-in is unavailable right now.');
+    case 'forgot': {const em=((document.getElementById('l-email')||{}).value||'').trim().toLowerCase(); const er=document.getElementById('lerr');
+      if(!/^\S+@\S+\.\S+$/.test(em)) return er.textContent='Enter your email above, then tap "Forgot password?" again.';
+      if(!DB.sb) return toast('Password reset is unavailable right now.');
+      el.disabled=true; DB.sb.auth.resetPasswordForEmail(em,{redirectTo:siteURL()}).then(({error})=>{ el.disabled=false; if(error) er.textContent=authErr(error); else { er.textContent=''; toast('Check your email for a link to reset your password.'); } }); return;}
+    case 'clearf': ui={...ui,q:'',cuisine:'All',maxDist:99,metro:'All',heritage:'All'}; return render();
+    case 'logout': { const keep=S.skipped; if(DB.sb) DB.sb.auth.signOut().catch(()=>{}); DB.uid=null; DB.email=''; DB.admin=false; MYAPPS=[]; MYVOTES={}; APPS=[];
+      S=fresh(); S.skipped=keep; persistLocal(); reset('welcome'); return toast('Logged out'); }
+    default: return extraAct(d,el);
+    case 'copy': {const i=document.getElementById('reflink'); const ok=()=>document.getElementById('copied').textContent='Link copied';
+      try{navigator.clipboard.writeText(i.value).then(ok,()=>{i.select();document.getElementById('copied').textContent='Press Ctrl+C / Cmd+C to copy';});}catch(_){i.select();} return;}
+  }
+});
+app.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.pref){S.prefs[t.dataset.pref]=t.checked; persist(); const img=t.closest('.toggle-row').querySelector('.badge'); img.classList.toggle('off',!t.checked);
+    const sub=app.querySelector('.sub'); if(stack[stack.length-1]==='values2') sub.textContent=`${CORE.filter(p=>S.prefs[p.id]).length} of 5 core pillars selected`;}
+  if(t.dataset.ui){ui[t.dataset.ui]=t.dataset.ui==='maxDist'?+t.value:t.value; if(t.dataset.ui==='metro') ui.cuisine='All'; render(true);}
+});
+let deb;
+app.addEventListener('input',e=>{
+  const t=e.target, a=t.dataset.act;
+  if(a==='rsearch'||a==='ssearch'){ if(a==='rsearch')ui.q=t.value; else ui.savedQ=t.value; clearTimeout(deb); deb=setTimeout(()=>{const pos=t.selectionStart;render();const n=document.getElementById(t.id);if(n){n.focus();n.setSelectionRange(pos,pos);}},250);}
+});
+app.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.dataset.act==='homesearch'){ui.q=e.target.value;go('results');} if(e.key==='Enter'&&e.target.closest('.splash'))go('welcome');});
+app.addEventListener('submit',async e=>{
+  const f=e.target; if(!['sform','lform','pform','npform'].includes(f.id)) return; e.preventDefault();
+  const v=id=>(document.getElementById(id)||{}).value?.trim()||''; const btn=f.querySelector('button[type=submit]');
+  const busy=on=>{ if(btn){ btn.disabled=on; } };
+  if(!DB.sb) return toast('GreenFork can\'t reach its account service right now. Reload and try again.');
+  if(f.id==='sform'){const u={name:v('f-name'),email:v('f-email').toLowerCase(),pass:(document.getElementById('f-pass')||{}).value||'',zip:v('f-zip'),phone:v('f-phone')}; const er=document.getElementById('ferr');
+    if(!u.name) return er.textContent='Enter your name.';
+    if(!/^\S+@\S+\.\S+$/.test(u.email)) return er.textContent='Enter a valid email address, like you@example.com.';
+    if(u.pass.length<8) return er.textContent='Use a password with at least 8 characters.';
+    if(u.zip&&!/^\d{5}$/.test(u.zip)) return er.textContent='Zip code should be 5 digits.';
+    busy(true); const {data,error}=await DB.sb.auth.signUp({email:u.email,password:u.pass,options:{data:{name:u.name,zip:u.zip,phone:u.phone},emailRedirectTo:siteURL()}}); busy(false);
+    if(error) return er.textContent=authErr(error);
+    if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length) return er.textContent='That email already has an account. Log in instead.';
+    if(data.session){ await setSession(data.session); return login(); }
+    return go('checkemail',{email:u.email});}
+  if(f.id==='lform'){const em=v('l-email').toLowerCase(),pw=(document.getElementById('l-pass')||{}).value||''; const er=document.getElementById('lerr');
+    if(!/^\S+@\S+\.\S+$/.test(em)) return er.textContent='Enter the email you signed up with.';
+    if(!pw) return er.textContent='Enter your password.';
+    busy(true); const {data,error}=await DB.sb.auth.signInWithPassword({email:em,password:pw}); busy(false);
+    if(error) return er.textContent=authErr(error);
+    await setSession(data.session); return login();}
+  if(f.id==='npform'){const pw=(document.getElementById('np-pass')||{}).value||''; const er=document.getElementById('nperr');
+    if(pw.length<8) return er.textContent='Use a password with at least 8 characters.';
+    busy(true); const {error}=await DB.sb.auth.updateUser({password:pw}); busy(false);
+    if(error) return er.textContent=authErr(error);
+    S.skipped=true; persistLocal(); reset('home'); return toast('Password updated');}
+  if(f.id==='pform'){const er=document.getElementById('perr'); const em=v('p-email').toLowerCase(); const z=v('p-zip'); const pw=(document.getElementById('p-pass')||{}).value||'';
+    if(!v('p-name')) return er.textContent='Name can\'t be empty.';
+    if(!/^\S+@\S+\.\S+$/.test(em)) return er.textContent='Enter a valid email address.';
+    if(z&&!/^\d{5}$/.test(z)) return er.textContent='Zip code should be 5 digits.';
+    if(pw&&pw.length<8) return er.textContent='Use a password with at least 8 characters.';
+    busy(true);
+    try{ await must(DB.sb.from('profiles').update({name:v('p-name'),zip:z}).eq('id',DB.uid));
+      const upd={}; if(em!==DB.email) upd.email=em; if(pw) upd.password=pw;
+      if(Object.keys(upd).length){ const {error}=await DB.sb.auth.updateUser(upd,{emailRedirectTo:siteURL()}); if(error) throw error; }
+      S.user={...S.user,name:v('p-name'),zip:z}; persistLocal(); render();
+      toast(upd.email?'Saved. Check your new email address to confirm the change.':'Profile updated'); }
+    catch(err){ busy(false); er.textContent=authErr(err); } }
+});
+
+/* ---------- add / recommend / self-certify / admin review ---------- */
+const DKEY='greenfork_cert_draft';
+let draft={checks:{}}; try{ draft=JSON.parse(localStorage.getItem(DKEY))||draft; }catch(e){}
+const saveDraft=()=>{ try{ localStorage.setItem(DKEY,JSON.stringify(draft)); }catch(e){} };
+let recPrefill={};
+const rv={}; // admin review edits, keyed by owner:aid
+
+V.add=()=>{const blocked=addBlocked();const open=RECS.filter(r=>(r.status||'open')==='open'||r.status==='invited').sort((a,b)=>(VOTES[b.key]||0)-(VOTES[a.key]||0)).slice(0,8);
+  return `<div class="screen with-nav">${top({back:false,home:true})}
+  <h1 class="title" style="margin-bottom:6px">Grow GreenFork</h1><p class="sub">Know a restaurant doing things right? Help us add it.</p>
+  ${blocked?`<div class="notice">${esc(blocked)}${DB.sb&&!DB.uid?'<button class="link" data-go="login">Log in or create an account</button>':''}</div>`:''}
+  <div class="choice-grid">
+   <button class="choice" data-go="recommend" ${blocked?'disabled':''}>${badge('neighborhood',true)}<b>Recommend a restaurant</b><span>For diners. Tell us about a spot you love and we'll invite them to certify.</span></button>
+   <button class="choice" data-act="startcert" ${blocked?'disabled':''}>${badge('certified',true)}<b>Certify my restaurant</b><span>For owners and managers. Self-certify across the 5 pillars in about 10 minutes.</span></button>
+  </div>
+  ${MYAPPS.length?`<div class="sect"><h3>Your applications</h3></div><div class="list">${MYAPPS.map(a=>`<div class="mini">
+    <div class="mini-h"><b>${esc(a.name)}</b>${statusPill(a.status)}</div><div class="meta">Self-scored ${sumS(a.s||{})}/15 · sent ${new Date(a.submittedAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>
+    ${a.note?`<div class="note-from">GreenFork: ${esc(a.note)}</div>`:''}${a.status==='approved'&&a.restaurantId?`<button class="link" data-open="${a.restaurantId}">View listing</button>`:''}
+    ${a.status==='needs-info'?`<button class="link" data-act="editapp" data-aid="${a.aid}">Update application</button>`:''}</div>`).join('')}</div>`:''}
+  <div class="sect"><h3>Community picks</h3><span class="meta">${RECS.length} recommended</span></div>
+  ${open.length?`<div class="list">${open.map(recCard).join('')}</div>`:`<div class="empty">No recommendations yet. Be the first to suggest a restaurant.</div>`}
+  ${DB.admin?`<button class="btn dark" style="margin-top:18px" data-go="review">Review queue (${APPS.filter(a=>a.status==='pending').length} pending)</button>`:''}
+  </div>${nav('add')}`};
+
+function recCard(r){const n=VOTES[r.key]||0, mine=MYVOTES[r.key], by=r.owner===DB.uid?'you':(r.owner_name||'a GreenFork diner');
+  return `<div class="mini"><div class="mini-h"><b>${esc(r.name)}</b>${r.status==='invited'?statusPill('invited'):''}</div>
+   <div class="meta">${esc([r.hood,r.city].filter(Boolean).join(', '))}${r.rel==='owner'?' · submitted by the owner':''}</div>
+   ${r.why?`<p class="why">"${esc(r.why)}"</p>`:''}
+   ${(r.pillars||[]).length?`<div class="icons">${r.pillars.map(id=>`<img src="${IMG[id]}" alt="${esc(PILLARS.find(p=>p.id===id).name)}" title="${esc(PILLARS.find(p=>p.id===id).name)}">`).join('')}</div>`:''}
+   <div class="mini-f"><span class="meta">Recommended by ${esc(by)}</span>
+   <button class="plus ${mine?'on':''}" data-vote="${esc(r.key)}" ${canAdd()?'':'disabled'} aria-pressed="${!!mine}" aria-label="I want this on GreenFork too">+1 ${n?`<b>${n}</b>`:''}</button></div></div>`}
+
+V.recommend=()=>{const p=recPrefill;return `<div class="screen">${top()}<h1 class="title">Recommend a Restaurant</h1>
+  <p class="sub">We'll reach out and invite them to self-certify.</p>
+  <form id="rform" class="stack" style="margin-top:16px" novalidate>
+   <div class="field"><label for="r-name">Restaurant name</label><input class="input" id="r-name" value="${esc(p.name||'')}" placeholder="e.g. Sunroot Bakery" required></div>
+   <div class="row2"><div class="field"><label for="r-hood">Neighborhood</label><input class="input" id="r-hood" placeholder="Pilsen"></div>
+   <div class="field"><label for="r-city">City, State</label><input class="input" id="r-city" value="${esc(city())}" required></div></div>
+   <div class="field"><label for="r-web">Website or Instagram</label><input class="input" id="r-web" placeholder="Optional"></div>
+   <div class="field"><label>What have you noticed?</label><div class="pick">${PILLARS.map(pl=>`<label class="pickchip"><input type="checkbox" value="${pl.id}" name="rp">${badge(pl.id,true)}<span>${pl.name}</span></label>`).join('')}</div></div>
+   <div class="field"><label for="r-why">Why should they be on GreenFork?</label><textarea class="input" id="r-why" rows="3" maxlength="400" placeholder="They compost everything and the staff own the place."></textarea></div>
+   <div class="field"><label for="r-rel">Your connection</label><select class="input" id="r-rel"><option value="diner">I eat there</option><option value="staff">I work there</option><option value="owner">I own or manage it</option></select></div>
+   <div class="err" id="rerr"></div><button class="btn" type="submit">Send Recommendation</button></form></div>`};
+
+const CUISINES=['American','New American','Bakery & Café','Asian','Comfort Food','Indian','Italian','Mediterranean','Mexican','Middle Eastern','Pizza','Seafood','Vegan','Vegetarian','Other'];
+const df=(k,label,o={})=>`<div class="field"><label for="c-${k}">${label}${o.req?' *':''}</label>${o.area?`<textarea class="input" id="c-${k}" data-d="${k}" rows="${o.area}" maxlength="600" placeholder="${o.ph||''}">${esc(draft[k]||'')}</textarea>`
+  :`<input class="input" id="c-${k}" data-d="${k}" value="${esc(draft[k]||'')}" placeholder="${o.ph||''}" ${o.type?`type="${o.type}"`:''} ${o.im?`inputmode="${o.im}"`:''}>`}</div>`;
+V.certify=()=>`<div class="screen">${top()}<h1 class="title">Certify Your Restaurant</h1>
+  <p class="sub">Step 1 of 2 · About your restaurant</p>
+  <div class="stack" style="margin-top:16px">
+   ${df('name','Restaurant name',{req:1})}
+   <div class="field"><label for="c-type">Type of place *</label><select class="input" id="c-type" data-d="type">${TYPES.map(([v,l])=>`<option value="${v}" ${(draft.type||'Restaurant')===v?'selected':''}>${v==='Café'?'Café or coffee shop':v}</option>`).join('')}</select></div>
+   <div class="row2"><div class="field"><label for="c-cuisine">Cuisine *</label><select class="input" id="c-cuisine" data-d="cuisine"><option value="">Choose</option>${CUISINES.map(c=>`<option ${draft.cuisine===c?'selected':''}>${c}</option>`).join('')}</select></div>
+   <div class="field"><label for="c-price">Price</label><select class="input" id="c-price" data-d="price">${['$','$$','$$$','$$$$'].map(c=>`<option ${(draft.price||'$$')===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
+   ${df('addr','Street address',{req:1,ph:'1820 W 18th St'})}
+   <div class="row2">${df('hood','Neighborhood',{ph:'Pilsen'})}${df('city','City, State',{req:1,ph:'Chicago, IL'})}</div>
+   ${df('web','Website',{ph:'https://'})}
+   ${df('about','Describe your restaurant',{req:1,area:3,ph:'What you serve and what makes you different'})}
+   <h3 class="formh">Heritage &amp; ownership <span class="meta" style="font-weight:400">(optional)</span></h3>
+   <p class="fine" style="text-align:left;margin:-6px 0 0">Shown as a badge diners can search for. Not scored. Only you can add these.</p>
+   <div class="pick" style="justify-content:flex-start">${HERITAGE.map(h=>`<label class="pickchip"><input type="checkbox" name="hb" value="${h}" ${(draft.heritage||[]).includes(h)?'checked':''}><span style="padding-left:6px">${h}</span></label>`).join('')}</div>
+   <h3 class="formh">Contact for verification</h3>
+   <div class="row2">${df('contact','Your name',{req:1})}${df('role','Your role',{ph:'Owner'})}</div>
+   <div class="row2">${df('email','Email',{req:1,type:'email'})}${df('phone','Phone',{type:'tel'})}</div>
+   <div class="err" id="c1err"></div><button class="btn" data-act="cert1">Next: Your Practices</button></div></div>`;
+
+V.certify2=()=>{const ck=draft.checks||{};const s=scoreChecks(ck);const t=sumS(s);
+  return `<div class="screen">${top()}<h1 class="title">Your Practices</h1><p class="sub">Step 2 of 2 · Check everything that's true today.</p>
+  <div class="scorebar" id="scorebar">${scoreBarHTML(t)}</div>
+  ${CORE.map(p=>{const P=PRACTICES[p.id];return `<details class="pcard" ${p.id==='footprint'?'open':''}><summary>${badge(p.id,true)}<span><b>${p.name}</b><small id="ps-${p.id}">${s[p.id]}/3 points</small></span></summary>
+   <p class="meta">${p.desc}</p>
+   ${P.tip?`<p class="notice" style="margin:0 0 6px;font-size:13px">${esc(P.tip)}</p>`:''}
+   ${P.items.map((it,i)=>`<label class="ck"><input type="checkbox" data-ck="${p.id}" value="${i}" ${(ck[p.id]||[]).includes(i)?'checked':''}><span>${esc(it)}</span></label>`).join('')}
+   ${P.strong2?`<label class="ck strong"><input type="checkbox" data-ck="${p.id}_strong2" ${ck[p.id+'_strong2']?'checked':''}><span>${esc(P.strong2)} <em>3 pts</em></span></label>`:''}
+   ${P.strong?`<label class="ck strong"><input type="checkbox" data-ck="${p.id}_strong" ${ck[p.id+'_strong']?'checked':''}><span>${esc(P.strong)} <em>3 pts</em></span></label>`:'<p class="fine" style="text-align:left">Each certification counts 1 point. Certifications we verify during review count toward the full 3.</p>'}
+   <textarea class="input" data-ev="${p.id}" rows="2" maxlength="300" placeholder="Details or proof (partner names, links, cert numbers)">${esc((draft.ev||{})[p.id]||'')}</textarea></details>`}).join('')}
+  <details class="pcard"><summary>${badge('feeds',true)}<span><b>Feeds the Community</b><small>Bonus badge</small></span></summary>
+   <label class="ck"><input type="checkbox" data-ck="feeds" ${ck.feeds?'checked':''}><span>We donate leftover food to shelters, food banks, or community fridges</span></label>
+   <textarea class="input" data-ev="feeds" rows="2" maxlength="300" placeholder="Who you donate to and how often">${esc((draft.ev||{}).feeds||'')}</textarea></details>
+  <label class="ck attest"><input type="checkbox" id="attest" ${draft.attest?'checked':''}><span>I confirm this information is accurate. GreenFork may verify it and show it publicly.</span></label>
+  <div class="err" id="c2err"></div><button class="btn" data-act="cert2">Submit for Review</button></div>`};
+function scoreBarHTML(t){return `<div><small>Estimated GreenFork Score</small><b>${t}<span>/15</span></b></div><div class="dots" style="flex:1">${[...Array(15)].map((_,i)=>`<i class="${i<t?'on':''}"></i>`).join('')}</div>
+  <div class="meta" style="width:100%">${t>=10?'High Sustainability Performer range':t>=5?'Meets the 5-point minimum to be listed':`${5-t} more point${5-t===1?'':'s'} to reach the 5-point minimum`}</div>`;}
+
+V.certdone=()=>`<div class="screen">${top({back:false,home:true})}<div class="okmark" style="margin-top:40px">${SV.check}</div>
+  <h1 class="title">Application Sent</h1><p class="sub" style="font-size:15px">Thanks! GreenFork reviews every application, verifies certifications, and lets you know when your listing is live. Check its status under Add.</p>
+  <div class="grow"></div><button class="btn" data-tab="add">See my application</button></div>`;
+
+V.review=()=>{const tab=params.tab||'apps';const pend=APPS.filter(a=>a.status==='pending'||a.status==='needs-info'), done=APPS.filter(a=>!(a.status==='pending'||a.status==='needs-info'));
+  const recs=RECS.slice().sort((a,b)=>(VOTES[b.key]||0)-(VOTES[a.key]||0));
+  return `<div class="screen">${top({home:true})}<h1 class="title">Review Queue</h1>
+  <div class="seg"><button class="${tab==='apps'?'on':''}" data-rtab="apps">Applications (${pend.length})</button><button class="${tab==='recs'?'on':''}" data-rtab="recs">Recommendations (${recs.filter(r=>(r.status||'open')==='open').length})</button></div>
+  ${tab==='apps'?(pend.length?pend.map(appReview).join(''):'<div class="empty">No applications waiting. New self-certifications show up here.</div>')
+   +(done.length?`<div class="sect"><h3>Reviewed</h3></div><div class="list">${done.map(a=>`<div class="mini"><div class="mini-h"><b>${esc(a.name)}</b>${statusPill(a.status)}</div><div class="meta">${esc(a.city||'')} · ${esc(a.contact||'')}</div></div>`).join('')}</div>`:'')
+  :(recs.length?`<div class="list">${recs.map(r=>`<div class="mini"><div class="mini-h"><b>${esc(r.name)}</b>${statusPill(r.status||'open')}</div>
+     <div class="meta">${esc([r.hood,r.city].filter(Boolean).join(', '))} · ${VOTES[r.key]||0} +1s · ${r.rel==='owner'?'owner':r.rel==='staff'?'staff':'diner'}</div>
+     ${r.web?`<div class="meta">${esc(r.web)}</div>`:''}${r.why?`<p class="why">"${esc(r.why)}"</p>`:''}
+     <div class="rowbtns"><button class="chip" data-recstat="invited" data-k="${esc(r.key)}">Mark invited</button><button class="chip" data-recstat="listed" data-k="${esc(r.key)}">Mark listed</button><button class="chip" data-recstat="dismissed" data-k="${esc(r.key)}">Close</button></div></div>`).join('')}</div>`
+   :'<div class="empty">No recommendations yet.</div>')}
+  </div>`};
+function appReview(a){const k=a.owner+':'+a.aid; const st=rv[k]||(rv[k]={s:{...(a.s||{})},feeds:!!a.feeds,premium:false,note:a.note||''}); const t=sumS(st.s);
+  return `<div class="review-card"><div class="mini-h"><b style="font-size:17px">${esc(a.name)}</b>${statusPill(a.status)}</div>
+   <div class="meta">${esc(a.cuisine)} · ${esc(a.price||'')} · ${esc([a.addr,a.hood,a.city].filter(Boolean).join(', '))}</div>${a.claimOf?'<div class="meta"><b>Claiming an existing listing</b>. Approving replaces the public-info score.</div>':''}
+   <div class="meta">${esc(a.contact)}${a.role?`, ${esc(a.role)}`:''} · <span style="user-select:all">${esc(a.email)}</span>${a.phone?` · ${esc(a.phone)}`:''}</div>
+   ${a.web?`<div class="meta" style="user-select:all">${esc(a.web)}</div>`:''}
+   <p class="why">${esc(a.about||'')}</p>${(a.heritage||[]).length?`<div class="hrow"><span class="meta">Self-identified:</span> ${heritageChips(a,1)}</div>`:''}
+   ${CORE.map(p=>`<div class="rv-row">${badge(p.id,st.s[p.id]>0)}<div style="min-width:0;flex:1"><b>${p.name}</b><div class="ev">${esc((a.practices||{})[p.id]||'Nothing checked')}${(a.ev||{})[p.id]?` — ${esc(a.ev[p.id])}`:''}</div></div>
+     <div class="step"><button data-adj="${esc(k)}|${p.id}|-1" aria-label="Lower ${p.name}">−</button><span>${st.s[p.id]}</span><button data-adj="${esc(k)}|${p.id}|1" aria-label="Raise ${p.name}">+</button></div></div>`).join('')}
+   <label class="ck"><input type="checkbox" data-rvf="${esc(k)}|feeds" ${st.feeds?'checked':''}><span>Feeds the Community${(a.ev||{}).feeds?` — ${esc(a.ev.feeds)}`:''}</span></label>
+   <label class="ck"><input type="checkbox" data-rvf="${esc(k)}|premium" ${st.premium?'checked':''}><span>Premium listing (paid certification tier)</span></label>
+   <div class="scorebar small"><div><small>Approved score</small><b>${t}<span>/15</span></b></div><span class="tier ${t>=10?'':'mid'}">${tier(t)[0]}</span></div>
+   <textarea class="input" data-rvnote="${esc(k)}" rows="2" placeholder="Note to the restaurant (shown on their application)">${esc(st.note)}</textarea>
+   <div class="rowbtns"><button class="btn" data-approve="${esc(k)}" ${t<5?'disabled title="Needs at least 5 points"':''}>Approve &amp; Publish</button></div>
+   <div class="rowbtns"><button class="chip" data-appstat="needs-info" data-k="${esc(k)}">Ask for more info</button><button class="chip" data-appstat="declined" data-k="${esc(k)}">Decline</button></div></div>`}
+
+/* ---------- handlers for add / certify / review ---------- */
+function extraAct(d,el){
+  switch(d.act){
+    case 'startcert': if(addBlocked()) return toast(addBlocked()); if(draft.editing&&!MYAPPS.find(a=>a.aid===draft.editing)) draft={checks:{}}; if(recPrefill.name&&!draft.name) draft.name=recPrefill.name; if(!draft.city) draft.city=city(); saveDraft(); return go('certify');
+    case 'editapp': {const a=MYAPPS.find(x=>x.aid===d.aid); if(!a) return; draft=JSON.parse(JSON.stringify({...a,editing:a.aid,attest:false})); saveDraft(); return go('certify');}
+    case 'cert1': {const need=[['name','restaurant name'],['cuisine','cuisine'],['addr','street address'],['city','city and state'],['about','description'],['contact','your name'],['email','email']];
+      const miss=need.filter(([k])=>!(draft[k]||'').trim()); const er=document.getElementById('c1err');
+      if(miss.length) return er.textContent='Add the '+miss.map(m=>m[1]).join(', ')+'.';
+      if(!/^\S+@\S+\.\S+$/.test(draft.email.trim())) return er.textContent='Enter a valid email so we can verify your listing.';
+      return go('certify2');}
+    case 'cert2': return submitCert(el);
+    case 'claim': {const r=R.find(x=>x.id===params.id); if(!r) return; if(addBlocked()) return toast(addBlocked()); draft={checks:{},name:r.name,cuisine:CUISINES.includes(r.cuisine)?r.cuisine:'Other',addr:r.addr||'',hood:r.hood||'',city:mOf(r),web:r.web||'',price:r.price||'$$',claimOf:r.id}; saveDraft(); return go('certify');}
+    case 'rmlisting': {if(!el.dataset.armed){el.dataset.armed='1'; el.textContent='Tap again to remove this listing'; return;}
+      const id=params.id; el.disabled=true; must(DB.sb.from('restaurants').update({status:'hidden'}).eq('id',id)).then(()=>{ R=R.filter(r=>r.id!==id); toast('Listing removed'); reset('home');}).catch(e=>{el.disabled=false; toast(writeErr(e));}); return;}
+  }
+}
+async function submitCert(btn){
+  const er=document.getElementById('c2err');
+  if(!draft.attest) return er.textContent='Check the box to confirm your information is accurate.';
+  const ck=draft.checks||{}; const s=scoreChecks(ck);
+  const practices={}; CORE.forEach(p=>{const P=PRACTICES[p.id]; const l=(ck[p.id]||[]).map(i=>P.items[i]); if(ck[p.id+'_strong']&&P.strong) l.unshift(P.strong); if(ck[p.id+'_strong2']&&P.strong2) l.unshift(P.strong2); practices[p.id]=l.join('; ');});
+  const entry={name:draft.name.trim(),cuisine:draft.cuisine,price:draft.price||'$$',addr:draft.addr.trim(),hood:(draft.hood||'').trim(),city:draft.city.trim(),web:(draft.web||'').trim(),
+    about:draft.about.trim(),type:TYPES.some(t=>t[0]===draft.type)?draft.type:'Restaurant',heritage:(draft.heritage||[]).filter(h=>HERITAGE.includes(h)),contact:draft.contact.trim(),role:(draft.role||'').trim(),email:draft.email.trim(),phone:(draft.phone||'').trim(),
+    checks:ck,s,feeds:!!ck.feeds,practices,ev:draft.ev||{},claimOf:draft.claimOf||'',status:'pending',submittedAt:new Date().toISOString(),note:''};
+  btn.disabled=true; btn.textContent='Sending…';
+  try{ const row={entry,claim_of:entry.claimOf&&R.some(r=>r.id===entry.claimOf)?entry.claimOf:null};
+    if(draft.editing) await must(DB.sb.from('applications').update(row).eq('id',draft.editing)); else await must(DB.sb.from('applications').insert(row));
+    await loadMine(); draft={checks:{}}; saveDraft(); recPrefill={}; stack=['home']; go('certdone'); }
+  catch(e){ btn.disabled=false; btn.textContent='Submit for Review'; er.textContent=writeErr(e); }
+}
+app.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.d!==undefined){ draft[t.dataset.d]=t.value; saveDraft(); }
+  if(t.dataset.ev){ draft.ev=draft.ev||{}; draft.ev[t.dataset.ev]=t.value; saveDraft(); }
+  if(t.dataset.rvnote){ rv[t.dataset.rvnote].note=t.value; }
+});
+app.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.d!==undefined){ draft[t.dataset.d]=t.value; saveDraft(); }
+  if(t.dataset.ck){ const k=t.dataset.ck; draft.checks=draft.checks||{};
+    if(k.endsWith('_strong')||k.endsWith('_strong2')||k==='feeds') draft.checks[k]=t.checked;
+    else{ const a=new Set(draft.checks[k]||[]); t.checked?a.add(+t.value):a.delete(+t.value); draft.checks[k]=[...a].sort(); }
+    saveDraft(); const s=scoreChecks(draft.checks); CORE.forEach(p=>{const n=document.getElementById('ps-'+p.id); if(n) n.textContent=s[p.id]+'/3 points';});
+    document.getElementById('scorebar').innerHTML=scoreBarHTML(sumS(s)); }
+  if(t.id==='attest'){ draft.attest=t.checked; saveDraft(); }
+  if(t.name==='hb'){ draft.heritage=[...document.querySelectorAll('input[name=hb]:checked')].map(i=>i.value).filter(h=>HERITAGE.includes(h)); saveDraft(); }
+  if(t.dataset.rvf){ const [k,f]=t.dataset.rvf.split('|'); rv[k][f]=t.checked; render(true); }
+});
+app.addEventListener('submit',async e=>{ if(e.target.id!=='rform') return; e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim(); const er=document.getElementById('rerr'); const btn=e.target.querySelector('button[type=submit]');
+  const entry={name:v('r-name'),hood:v('r-hood'),city:v('r-city'),web:v('r-web'),why:v('r-why'),rel:v('r-rel'),
+    pillars:[...e.target.querySelectorAll('input[name=rp]:checked')].map(i=>i.value)};
+  if(addBlocked()) return er.textContent=addBlocked();
+  if(!entry.name) return er.textContent='Add the restaurant\'s name.';
+  if(!entry.city) return er.textContent='Add the city and state.';
+  btn.disabled=true; btn.textContent='Sending…';
+  try{ await must(DB.sb.from('recs').insert(entry)); loadRecs().then(refresh).catch(()=>{});
+    if(entry.rel==='owner'){ recPrefill={name:entry.name}; if(!draft.name){draft.name=entry.name; draft.city=entry.city; draft.hood=entry.hood; draft.web=entry.web; saveDraft();} stack=['home','add']; go('certify'); toast('Thanks! Now certify your restaurant.'); }
+    else { stack=['home']; go('add'); toast('Thanks! Your recommendation is in.'); } }
+  catch(err){ btn.disabled=false; btn.textContent='Send Recommendation'; er.textContent=writeErr(err); }
+});
+app.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-vote],[data-rtab],[data-adj],[data-approve],[data-appstat],[data-recstat]'); if(!el) return; const d=el.dataset;
+  if(d.vote){ if(!canAdd()) return toast(addBlocked()); const k=d.vote, on=!MYVOTES[k]; MYVOTES[k]=on; VOTES[k]=Math.max(0,(VOTES[k]||0)+(on?1:-1)); render(true);
+    serial('vote:'+k,()=>on?must(DB.sb.from('votes').insert({rec_id:k})):must(DB.sb.from('votes').delete().eq('rec_id',k).eq('user_id',DB.uid)))
+      .catch(err=>{ if(!(on&&err&&err.code==='23505')){ MYVOTES[k]=!on; VOTES[k]=Math.max(0,(VOTES[k]||0)+(on?-1:1)); render(true); toast(writeErr(err)); } }); return; }
+  if(d.rtab){ params={...params,tab:d.rtab}; return render(); }
+  if(d.adj){ const [k,p,delta]=d.adj.split('|'); const st=rv[k]; st.s[p]=Math.max(0,Math.min(3,(st.s[p]||0)+ +delta)); return render(true); }
+  if(d.approve){ const k=d.approve; const a=APPS.find(x=>x.owner+':'+x.aid===k); const st=rv[k]; if(!a) return;
+    el.disabled=true; el.textContent='Publishing…'; const prev=a.claimOf&&R.find(x=>x.id===a.claimOf); const rid=prev?prev.id:(a.restaurantId||slug(a.name));
+    const ev={}; CORE.forEach(p=>{ ev[p.id]=[(a.practices||{})[p.id],(a.ev||{})[p.id]].filter(Boolean).join('. '); }); if((a.ev||{}).feeds) ev.feeds=a.ev.feeds;
+    const certs=((a.checks||{}).certified||[]).map(i=>PRACTICES.certified.items[i]);
+    const row={id:rid,name:a.name,cuisine:a.cuisine||'',price:a.price||'',addr:a.addr||'',hood:a.hood||'',city:a.city||'',web:a.web||'',about:a.about||'',
+      s:st.s,feeds:!!st.feeds,premium:!!st.premium,heritage:(a.heritage||[]).filter(h=>HERITAGE.includes(h)),type:a.type||(prev&&prev.type)||'Restaurant',certs,ev,
+      status:'live',source:'self-certified',verified:true,claimed_by:a.owner,
+      metro:prev?mOf(prev):(METROS.find(m=>(a.city||'').toLowerCase().includes(m.split(',')[0].toLowerCase()))||a.city||''),sources:prev?(prev.sources||[]):[]};
+    try{ await must(DB.sb.from('restaurants').upsert(row));
+      await must(DB.sb.from('applications').update({status:'approved',restaurant_id:rid,note:st.note||'',reviewed_at:new Date().toISOString(),reviewed_s:st.s}).eq('id',a.aid));
+      await Promise.all([loadRestaurants(),loadAdmin()]); refresh(); toast(a.name+' is now live on GreenFork'); }
+    catch(err){ el.disabled=false; el.textContent='Approve & Publish'; toast(writeErr(err)); } return; }
+  if(d.appstat){ const k=d.k; const a=APPS.find(x=>x.owner+':'+x.aid===k); if(!a) return; el.disabled=true;
+    try{ await must(DB.sb.from('applications').update({status:d.appstat,note:rv[k]?.note||'',reviewed_at:new Date().toISOString()}).eq('id',a.aid));
+      await loadAdmin(); refresh(); toast(d.appstat==='declined'?'Application declined':'Asked for more info'); }
+    catch(err){ el.disabled=false; toast(writeErr(err)); } return; }
+  if(d.recstat){ const r=RECS.find(x=>x.key===d.k); if(!r) return; el.disabled=true;
+    try{ await must(DB.sb.from('recs').update({status:d.recstat}).eq('id',r.rid)); await loadRecs(); refresh(); toast('Updated '+r.name); }
+    catch(err){ el.disabled=false; toast(writeErr(err)); } }
+});
+
+function dataNote(){ if(!DB.ready) return '<div class="notice">Loading restaurants…</div>';
+  if(DB.loadNote==='offline') return '<div class="notice">GreenFork can\'t reach its restaurant list right now. Check your connection and reload the page.</div>';
+  if(DB.loadNote==='slow') return '<div class="notice">The restaurant list is taking a while to load. It may be out of date.</div>';
+  if(DB.loadNote==='error') return '<div class="notice">The restaurant list couldn\'t load. Reload the page to try again.</div>';
+  if(!R.length) return '<div class="notice">No restaurants are listed yet. Recommend one under Add.</div>'; return ''; }
+
+function markJump(){}
+
+/* start: returning visitors skip onboarding */
+if(S.user||S.skipped){ stack=['home']; }
+render();
+initData();
+if(stack[0]==='splash') setTimeout(()=>{ if(stack.length===1&&stack[0]==='splash') reset('welcome'); },2600);
+})();
+</script>
+</body>
+</html>

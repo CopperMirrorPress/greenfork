@@ -10,8 +10,9 @@ GreenFork helps diners find restaurants, cafés and bakeries that share their va
 
 A restaurant needs 5+ points to be listed, and 10+ earns **High Sustainability Performer**. **Feeds the Community** is a bonus badge.
 
-- **Live site:** https://greenfork-app.netlify.app
-- **Database:** Supabase project `GreenFork` (`obinqhxjuxdxtygtqwdm`, us-east-1)
+- **Live site:** https://greenfork.app (also https://greenfork-app.netlify.app; greenfork.info and greenfork.online forward here)
+- **Database:** Supabase project `GreenFork` (`obinqhxjuxdxtygtqwdm`, us-east-1), in the **M25 Company, LLC** organization
+- **Domains and email:** GoDaddy (DNS stays at GoDaddy; Microsoft 365 mailbox hello@greenfork.app)
 - **Hosting:** Netlify site `greenfork-app`
 
 ## How it's built
@@ -54,7 +55,7 @@ Database triggers keep the review fields locked:
 - A diner can't change vote counts.
 - A diner can't set the status of their own recommendation.
 
-Admins are the accounts listed in the `admin_emails` table, and only once that email address is confirmed. `hello@coppermirrorpress.com` is already listed.
+Admins are the accounts listed in the `admin_emails` table, and only once that email address is confirmed. `hello@coppermirrorpress.com` and `hello@greenfork.app` are listed.
 
 Heritage & ownership badges, such as Black-owned or Woman-owned, are **only** added by the restaurant on its application. GreenFork never assigns them.
 

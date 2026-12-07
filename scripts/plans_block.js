@@ -21,6 +21,7 @@ async function loadPlans(){ if(!DB.sb||!DB.uid){ MYPLANS=[]; return; } try{ MYPL
 { const _go=go; go=function(n,p){ _go(n,p); if(n==='detail'&&p&&p.id) logEvent(p.id,'view'); }; }
 { const _ts=toggleSave; toggleSave=function(id){ const adding=!isSaved(id); _ts(id); if(adding) logEvent(id,'save'); }; }
 { const _init=initData; initData=async function(){ await _init(); const cur=stack[stack.length-1];
+    if(cur==='detail'&&params.id) logEvent(params.id,'view');
     if(cur==='plan'&&params.token&&(!PLAN||PLAN.token!==params.token)) loadPlan(params.token); else if(cur==='plan') render(true); }; }
 
 async function loadPlan(token){ if(!DB.sb||PLAN_LOADING===token) return; PLAN_LOADING=token;
@@ -113,7 +114,7 @@ app.addEventListener('click',async e=>{ const el=e.target.closest('[data-pact],[
     case 'openplan': PLAN=null; return go('plan',{token:d.token});
     case 'invite': { const P=PLAN; if(!P) return; return shareLink(planURL(P.token),P.title||'A GreenFork plan',`Join my plan: ${P.title||'dinner at '+restName(P.restaurant_id)}, ${fmtWhen(P.starts_at)}.`); }
     case 'insights': delete INSIGHTS[d.rid]; return go('insights',{rid:d.rid});
-    case 'rsvp': { const P=PLAN; const er=document.getElementById('rsvperr'); let name='';
+    case 'rsvp': { const P=PLAN; const er=document.getElementById('rsvperr'); let name=DB.uid?'':guestName();
       if(!DB.uid&&!P.me){ name=((document.getElementById('pl-name')||{}).value||'').trim(); if(!name) return er.textContent='Add your first name so your friends know who\'s coming.'; guestName(name); }
       el.disabled=true;
       try{ await rpc('join_plan',{p_token:P.token,p_name:name,p_status:d.s,p_guest_key:DB.uid?null:guestKey()}); PLAN_LOADING=null; await loadPlan(P.token); loadPlans().catch(()=>{});

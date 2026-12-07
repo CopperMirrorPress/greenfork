@@ -20,13 +20,19 @@ A plain static site with no build step, the same pattern as the CMP Artist Porta
 
 | Path | What it is |
 |---|---|
-| `site/index.html` | The whole app: screens, styles, and logic, in vanilla JS |
+| `site/index.html` | The public website (home page) |
+| `site/restaurants/` | For Restaurants page, with the Premium inquiry form |
+| `site/terms/`, `site/privacy/`, `site/cookies/` | Legal pages. Have a lawyer review them before launch |
+| `site/app/index.html` | The whole app: screens, styles and logic, in vanilla JS |
+| `site/assets/site.css` | Styles for the website and legal pages |
 | `site/config.js` | Supabase URL, publishable key, and which social sign-ins to show |
-| `site/img/` | Logo mark, pillar badges, and article photos |
+| `site/img/` | Logo mark, pillar badges, photos and app screenshots (`img/shots/`) |
 | `supabase/migrations/` | Database schema and security rules, in the order they were applied |
 | `supabase/seed.sql` | The 37 launch listings, scored from public research and marked Unverified |
-| `scripts/make_seed.py` | Rebuilds `seed.sql` from exported listing JSON |
-| `netlify.toml` | Publishes the `site` folder and sets security headers |
+| `scripts/` | One-time build helpers (seed builder, app patches) |
+| `netlify.toml` | Publishes `site`, sends `/r/<listing>` and `/p/<plan>` links to the app, sets security headers |
+
+**Shareable links:** `/r/<listing-id>` opens a listing, and `/p/<code>` opens a plan invite. Friends can answer a plan invite without an account: the app keeps a random guest ID in their browser.
 
 The browser talks to Supabase directly with `@supabase/supabase-js` (loaded from jsDelivr). The publishable key is meant to be public. **Row-level security** decides who can read or change what:
 
@@ -36,6 +42,10 @@ The browser talks to Supabase directly with `@supabase/supabase-js` (loaded from
 | `applications` (self-certification) | — | submits and reads their own; can resubmit while it's pending or needs info | reads all, approves, declines, asks for info |
 | `recs` (diner recommendations) | reads | adds their own | changes status |
 | `votes` (+1s) | — | adds or removes their own | — |
+| `plans`, `plan_members`, `plan_stops` | through a plan link only | creates plans; answers and suggests stops | reads all |
+| `checkins` | answers "Did you go?" through a plan link | same | reads all |
+| `listing_events` (anonymous counts) | adds view, save, share and website counts | same | reads all |
+| `premium_leads` | sends an inquiry | same | reads all |
 | `profiles` (values, saved list) | — | reads and edits their own | — |
 
 Database triggers keep the review fields locked:
@@ -80,8 +90,13 @@ Connect this repo in Netlify (**Site configuration → Build & deploy → Link r
    - Then add its name to `social` in `site/config.js`, e.g. `social: ['google']`.
 5. *(Optional)* **Custom domain.** Add it in Netlify under **Domain management**, then update the Supabase Site URL to match.
 
+## Restaurant insights
+
+A restaurant that claimed its listing sees 30-day counts under **Add → See insights**: views, saves, times added to a plan, check-ins, website clicks, shares, and anonymous check-in comments. Admins see the same thing from any listing.
+
 ## Not built yet
 
+- **Photos on check-ins.**
 - **Reservations.** The listing button links to the restaurant's website, or to directions when there's no website.
 - **The embeddable website badge** (`badge.js`).
 - **Premium listing payments.** The Premium checkbox in review only marks a listing.

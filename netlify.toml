@@ -1,6 +1,20 @@
 [build]
   publish = "site"
 
+# shareable links: /r/<listing> and /p/<plan> open the app
+[[redirects]]
+  from = "/r/*"
+  to = "/app/index.html"
+  status = 200
+[[redirects]]
+  from = "/p/*"
+  to = "/app/index.html"
+  status = 200
+[[redirects]]
+  from = "/app/*"
+  to = "/app/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
